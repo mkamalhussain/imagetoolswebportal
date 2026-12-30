@@ -1,3 +1,4 @@
+import Link from "next/link";
 import AudioModuleRenderer from "@/components/AudioModuleRenderer";
 import { audioModules } from "@/data/audioModules";
 import { getToolContent } from "@/data/toolContent";
@@ -120,7 +121,26 @@ export default async function AudioToolPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
-      <AudioModuleRenderer slug={slug} />
+      <main className="min-h-screen py-8">
+        <div className="max-w-6xl mx-auto px-4">
+          <div className="mb-6">
+            <Link href="/audio" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 mb-4 inline-block">
+              ← Back to Audio Tools
+            </Link>
+            <div className="flex items-center gap-4">
+              <div
+                className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center"
+                dangerouslySetInnerHTML={{ __html: module.icon || '' }}
+              />
+              <div>
+                <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{module.title}</h1>
+                <p className="text-gray-600 dark:text-gray-400">{module.description}</p>
+              </div>
+            </div>
+          </div>
+          <AudioModuleRenderer slug={slug} />
+        </div>
+      </main>
       {content && (
         <ToolContent
           content={content}

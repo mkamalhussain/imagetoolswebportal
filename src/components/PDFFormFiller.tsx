@@ -276,16 +276,6 @@ export default function PDFFormFiller() {
 
   return (
     <div className="max-w-6xl mx-auto p-6 space-y-6">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          PDF Form Filler
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400">
-          Automatically detect and fill PDF form fields
-        </p>
-      </div>
-
-
       {/* File Upload */}
       <div>
         <div

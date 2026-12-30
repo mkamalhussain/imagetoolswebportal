@@ -293,13 +293,6 @@ export default function PDFPassword() {
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-6">
       <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          PDF Encryption Tool
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400 mb-4">
-          Encrypt and decrypt PDF files with AES-256 encryption
-        </p>
-
         {/* Tab Navigation */}
         <div className="flex justify-center mb-6">
           <div className="bg-gray-100 dark:bg-gray-800 p-1 rounded-lg">

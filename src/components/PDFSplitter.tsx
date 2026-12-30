@@ -196,16 +196,6 @@ export default function PDFSplitter() {
 
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-6">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          PDF Splitter
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400">
-          Extract specific pages or split PDF into multiple documents
-        </p>
-      </div>
-
-
       {/* File Upload */}
       <div>
         <div

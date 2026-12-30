@@ -159,16 +159,6 @@ export default function PDFMerger() {
 
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-6">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          PDF Merger
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400">
-          Combine multiple PDF files into one document with drag-and-drop reordering
-        </p>
-      </div>
-
-
       {/* File Upload */}
       <div>
         <div

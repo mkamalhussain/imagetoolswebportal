@@ -40,16 +40,7 @@ function PDFModuleRenderer({ slug }: PDFModuleRendererProps) {
     }
   };
 
-  return (
-    <div className="min-h-screen bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-950">
-      <div className="container mx-auto px-4 py-8">
-        {/* PDF Tool Content */}
-        <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg">
-          {renderModule()}
-        </div>
-      </div>
-    </div>
-  );
+  return renderModule();
 }
 
 export default function PDFPageClient() {

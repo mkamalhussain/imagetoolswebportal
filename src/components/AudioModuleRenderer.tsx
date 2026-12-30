@@ -79,7 +79,7 @@ export default function AudioModuleRenderer({ slug }: AudioModuleRendererProps) 
 
   if (loading) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex items-center justify-center py-24">
         <div className="text-center">
           <div className="animate-spin rounded-full h-32 w-32 border-b-2 border-blue-600 mx-auto mb-4"></div>
           <p className="text-gray-600 dark:text-gray-400">Loading {module.title}...</p>
@@ -90,9 +90,9 @@ export default function AudioModuleRenderer({ slug }: AudioModuleRendererProps) 
 
   if (error) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex items-center justify-center py-24">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-4">Error</h1>
+          <h2 className="text-2xl font-bold text-red-600 dark:text-red-400 mb-4">Error</h2>
           <p className="text-gray-600 dark:text-gray-400 mb-4">{error}</p>
           <Link href="/audio" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
             ← Back to Audio Tools
@@ -104,9 +104,9 @@ export default function AudioModuleRenderer({ slug }: AudioModuleRendererProps) 
 
   if (!Component) {
     return (
-      <div className="min-h-screen flex items-center justify-center">
+      <div className="flex items-center justify-center py-24">
         <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Component Not Available</h1>
+          <h2 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">Component Not Available</h2>
           <p className="text-gray-600 dark:text-gray-400 mb-4">The {module.title} component is not yet implemented.</p>
           <Link href="/audio" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300">
             ← Back to Audio Tools
@@ -116,26 +116,5 @@ export default function AudioModuleRenderer({ slug }: AudioModuleRendererProps) 
     );
   }
 
-  return (
-    <div className="min-h-screen py-8">
-      <div className="max-w-6xl mx-auto px-4">
-        <div className="mb-6">
-          <Link href="/audio" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 mb-4 inline-block">
-            ← Back to Audio Tools
-          </Link>
-          <div className="flex items-center gap-4">
-            <div className="w-12 h-12 bg-blue-100 dark:bg-blue-900 rounded-full flex items-center justify-center" dangerouslySetInnerHTML={{ __html: module.icon || '' }}>
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white">{module.title}</h1>
-              <p className="text-gray-600 dark:text-gray-400">{module.description}</p>
-            </div>
-          </div>
-        </div>
-
-
-        <Component />
-      </div>
-    </div>
-  );
+  return <Component />;
 }

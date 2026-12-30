@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { PDFModuleRenderer } from "../PDFPageClient";
 import { pdfModules } from "@/data/pdfModules";
 import { getToolContent } from "@/data/toolContent";
@@ -121,7 +122,20 @@ export default async function PDFToolPage({ params }: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schemaData) }}
       />
-      <PDFModuleRenderer slug={slug} />
+      <main className="min-h-screen bg-gradient-to-b from-blue-50 to-white dark:from-gray-900 dark:to-gray-950">
+        <div className="container mx-auto px-4 py-8">
+          <div className="mb-6">
+            <Link href="/pdf" className="text-blue-600 hover:text-blue-800 dark:text-blue-400 dark:hover:text-blue-300 mb-4 inline-block">
+              ← Back to PDF Tools
+            </Link>
+            <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">{module.title}</h1>
+            <p className="text-gray-600 dark:text-gray-400">{module.description}</p>
+          </div>
+          <div className="bg-white dark:bg-gray-800 rounded-lg shadow-lg">
+            <PDFModuleRenderer slug={slug} />
+          </div>
+        </div>
+      </main>
       {content && (
         <ToolContent
           content={content}

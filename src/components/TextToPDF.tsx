@@ -68,7 +68,7 @@ export default function TextToPDF() {
           max-width: ${pageWidth * 2.8}mm;
           word-wrap: break-word;
         ">
-          ${title ? `<h1 style="margin-bottom: 20px; font-size: 24px; text-align: center;">${title}</h1>` : ''}
+          ${title ? `<div style="margin-bottom: 20px; font-size: 24px; font-weight: bold; text-align: center;">${title}</div>` : ''}
           <div style="white-space: pre-wrap;">${content.replace(/\n/g, '<br>')}</div>
         </div>
       `;
@@ -138,16 +138,6 @@ export default function TextToPDF() {
 
   return (
     <div className="max-w-4xl mx-auto p-6 space-y-6">
-      <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
-          Text to PDF
-        </h1>
-        <p className="text-gray-600 dark:text-gray-400">
-          Convert text content into beautifully formatted PDF documents
-        </p>
-      </div>
-
-
       {/* Error Display */}
       {error && (
         <div className="p-4 bg-red-50 dark:bg-red-900/20 border border-red-200 dark:border-red-800 rounded-lg">
@@ -309,7 +299,7 @@ export default function TextToPDF() {
               }}
             >
               {title && (
-                <h1 className="text-2xl font-bold mb-4 text-center">{title}</h1>
+                <div className="text-2xl font-bold mb-4 text-center">{title}</div>
               )}
               <div style={{ whiteSpace: 'pre-wrap' }}>
                 {content || "Enter your text content to see the preview..."}
