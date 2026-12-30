@@ -45,7 +45,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       title: `How to Use ${module.title} - Complete Guide`,
       description: `Learn how to use ${module.title} with our detailed step-by-step tutorial.`,
     },
+    alternates: {
+      canonical: `https://freetoolbox.app/how-to/${tool}`,
+    },
   };
+}
+
+export function generateStaticParams() {
+  return [...modules, ...audioModules, ...videoModules, ...pdfModules].map((m) => ({ tool: m.slug }));
 }
 
 export default async function ToolGuidePage({ params }: Props) {
