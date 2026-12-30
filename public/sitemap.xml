@@ -786,7 +786,7 @@
   <!-- Blog -->
   <url>
     <loc>https://freetoolbox.app/blog</loc>
-    <lastmod>2026-10-14</lastmod>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
   </url>
@@ -801,6 +801,34 @@
   <url>
     <loc>https://freetoolbox.app/blog/social-media-image-sizes-2026</loc>
     <lastmod>2026-10-14</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://freetoolbox.app/blog/how-to-remove-background-from-photo</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://freetoolbox.app/blog/how-to-extract-audio-from-video</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://freetoolbox.app/blog/how-to-convert-video-to-gif</loc>
+    <lastmod>2026-12-30</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+  </url>
+
+  <url>
+    <loc>https://freetoolbox.app/blog/how-to-merge-pdf-files</loc>
+    <lastmod>2026-12-30</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.7</priority>
   </url>
