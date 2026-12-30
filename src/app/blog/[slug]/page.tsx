@@ -1,7 +1,8 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
-import { blogPosts, formatPostDate, type BlogBlock } from "@/data/blogPosts";
+import { publishedPosts, formatPostDate, type BlogBlock } from "@/data/blogPosts";
 import { getToolPath } from "@/data/toolPaths";
 import { modules } from "@/data/modules";
 import { audioModules } from "@/data/audioModules";
@@ -20,7 +21,7 @@ function findTool(slug: string) {
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = publishedPosts.find((p) => p.slug === slug);
 
   if (!post) {
     return {
@@ -53,7 +54,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 }
 
 export function generateStaticParams() {
-  return blogPosts.map((post) => ({ slug: post.slug }));
+  return publishedPosts.map((post) => ({ slug: post.slug }));
 }
 
 function renderBlock(block: BlogBlock, index: number) {
@@ -126,30 +127,13 @@ function renderBlock(block: BlogBlock, index: number) {
 
 export default async function BlogPostPage({ params }: PageProps) {
   const { slug } = await params;
-  const post = blogPosts.find((p) => p.slug === slug);
+  const post = publishedPosts.find((p) => p.slug === slug);
 
   if (!post) {
-    return (
-      <div className="min-h-screen bg-gray-50 dark:bg-gray-950 flex items-center justify-center py-16">
-        <div className="text-center">
-          <h1 className="text-2xl font-bold text-gray-900 dark:text-white mb-4">
-            Article Not Found
-          </h1>
-          <p className="text-gray-600 dark:text-gray-400 mb-6">
-            We couldn&apos;t find the article you were looking for.
-          </p>
-          <Link
-            href="/blog"
-            className="inline-flex items-center px-4 py-2 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700"
-          >
-            ← Back to All Articles
-          </Link>
-        </div>
-      </div>
-    );
+    notFound();
   }
 
-  const relatedPosts = blogPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
+  const relatedPosts = publishedPosts.filter((p) => p.slug !== post.slug).slice(0, 3);
 
   const schemaData = {
     "@context": "https://schema.org",

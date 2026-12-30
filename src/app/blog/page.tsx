@@ -1,7 +1,7 @@
 import Link from "next/link";
 import type { Metadata } from "next";
 import { DEFAULT_OG_IMAGE } from "@/lib/seo";
-import { blogPosts, formatPostDate } from "@/data/blogPosts";
+import { publishedPosts, formatPostDate } from "@/data/blogPosts";
 
 export const metadata: Metadata = {
   title: "Blog – Guides for Images, Video, Audio & PDFs",
@@ -34,7 +34,7 @@ export const metadata: Metadata = {
 };
 
 export default function BlogIndexPage() {
-  const posts = [...blogPosts].sort((a, b) => (a.date < b.date ? 1 : -1));
+  const posts = [...publishedPosts].sort((a, b) => (a.date < b.date ? 1 : -1));
 
   return (
     <div className="min-h-screen bg-gray-50 dark:bg-gray-950 py-12">

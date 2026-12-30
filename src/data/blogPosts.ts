@@ -11,6 +11,7 @@ export interface BlogPost {
   title: string;
   description: string;
   date: string;
+  draft?: boolean;
   category: string;
   readTime: string;
   keywords: string[];
@@ -686,7 +687,7 @@ export const blogPosts: BlogPost[] = [
       { type: "h2", text: "Merging, then splitting later" },
       {
         type: "p",
-        text: "Sometimes the right move is the reverse: a long combined PDF needs to be broken back into sections — a single chapter to send to a reviewer, pages 3–7 for a form, or even or odd pages for scanning. The PDF Splitter handles that by page ranges and exports each part as its own file or all together in a ZIP.",
+        text: "Sometimes the right move is the reverse: a long combined PDF needs to be broken back into sections — a single chapter to send to a reviewer or pages 3–7 for a form. The PDF Splitter handles that: choose Single Page, a range like 3-7, or a list like 1,3,5 and it saves exactly those pages as a new PDF.",
       },
       { type: "h2", text: "Common questions" },
       {
@@ -721,4 +722,502 @@ export const blogPosts: BlogPost[] = [
     relatedTools: ["pdf-merger", "pdf-compressor", "pdf-splitter"],
     relatedGuides: ["pdf-merger"],
   },
+  {
+    slug: "how-to-extract-pages-from-pdf",
+    title: "How to Extract Pages from a PDF (Free, No Signup)",
+    description:
+      "Need just pages 3–7 of a long PDF? Here's how to pull out specific pages or ranges in your browser — free, no watermark, nothing uploaded.",
+    date: "2027-01-06",
+    draft: true,
+    category: "PDF",
+    readTime: "6 min read",
+    keywords: [
+      "extract pages from pdf",
+      "split pdf",
+      "pdf page extractor",
+      "save pages from pdf",
+      "pdf splitter",
+      "extract pdf pages free",
+    ],
+    intro: [
+      "A 60-page report and you only need the signature page. A scanned bundle where one invoice has to go to accounting. A textbook chapter that should print on its own. Pulling specific pages out of a PDF is one of those small document jobs that comes up constantly — and you don't need a paid editor for it.",
+      "This guide shows how to extract exactly the pages you want with our free PDF Splitter, explains the page-number syntax, and covers what to do before and after you split.",
+    ],
+    blocks: [
+      { type: "h2", text: "When you need to pull pages out of a PDF" },
+      {
+        type: "ul",
+        items: [
+          "Sharing a single page — a signature page, an invoice, or one form from a bundle, without sending the other 40 pages along",
+          "Sending one chapter or section — a reviewer asks for section 4 of a report, not the whole document",
+          "Leaving out the parts you don't need — cover pages, blank scans, or appendices simply aren't selected, so they stay behind",
+          "Building a new document — extract the pages you need from several PDFs, then combine them with the PDF Merger",
+          "Printing only part of a document — extract the two pages you actually need at the printer",
+        ],
+      },
+      { type: "h2", text: "What the PDF Splitter does" },
+      {
+        type: "p",
+        text: "The tool opens your PDF, reads the total page count, and copies whichever pages you list into a brand-new PDF. Everything runs in your browser — the file never leaves your device, there is no signup, and the output carries no watermark. Your original file is not modified.",
+      },
+      {
+        type: "ul",
+        items: [
+          "Single Page — extracts one page by number",
+          "Page Range — extracts a run of pages such as 3-7",
+          "Multiple Pages — extracts a mixed list such as 1, 3, 5-7, 10",
+          "Optional watermark — add a text stamp like CONFIDENTIAL to the extracted pages; leave the field empty for a clean output",
+        ],
+      },
+      { type: "h2", text: "Step by step: extract pages from a PDF" },
+      {
+        type: "ol",
+        items: [
+          "Open the PDF Splitter in your browser",
+          "Drag in your PDF or click to select it. The tool shows the file name and total page count so you can pick valid page numbers",
+          "Choose a split type: Single Page, Page Range, or Multiple Pages",
+          "Enter the page numbers — for example 1-5, 8, 10-12 for ranges or 1,3,7 for specific pages",
+          "Leave the watermark field empty unless you want a text stamp on the extracted pages",
+          "Click \"Split PDF\" and download the new file. Its name records which pages are inside — page-4-report.pdf for a single page, or pages-1-2-3-report.pdf for a list",
+        ],
+      },
+      {
+        type: "tip",
+        text: "The extracted pages always come back as one new PDF. If you need several separate files, run the splitter once per page or range; if you later need pieces joined back together, the PDF Merger combines them in the order you set.",
+      },
+      { type: "h2", text: "Page number syntax at a glance" },
+      {
+        type: "ul",
+        items: [
+          "\"4\" — a single page (Single Page mode, or dropped into a list)",
+          "\"3-7\" — pages 3, 4, 5, 6 and 7",
+          "\"1, 3, 5-7, 10\" — duplicates are removed and pages are saved in document order, so you can type them in any order",
+          "Numbers outside the document are ignored — if nothing valid is left, the tool asks for a valid page number",
+          "Ranges work in Multiple Pages mode too — one box handles both mixed lists and ranges",
+        ],
+      },
+      { type: "h2", text: "Before you split" },
+      {
+        type: "ul",
+        items: [
+          "Check the page count — the tool displays it after loading, so pick numbers within range",
+          "Password-protected PDFs — a file that requires a password to open can't be split here; save an unlocked copy first",
+          "Scanned bundles — splitting copies pages exactly as they are; it doesn't recompress or OCR them",
+          "Keep the original — splitting never changes your source file, so you can always split again differently",
+        ],
+      },
+      { type: "h2", text: "After you extract: the usual next steps" },
+      {
+        type: "ul",
+        items: [
+          "File too large to email? Run the extracted PDF through the PDF Compressor — typical documents shrink 50–70% at the standard level",
+          "Need pages from two different PDFs in one file? Extract from each, then combine the results with the PDF Merger",
+          "Only need the words? The PDF Text Extractor copies the text out of the document",
+        ],
+      },
+      { type: "h2", text: "Is it private?" },
+      {
+        type: "p",
+        text: "Yes. Splitting happens entirely on your device inside the browser tab; no page is uploaded, which makes the tool safe for contracts, medical letters, payslips, and anything else you'd rather not hand to an anonymous server.",
+      },
+      { type: "h2", text: "Common questions" },
+      {
+        type: "ul",
+        items: [
+          "Does it add a watermark? No — the watermark field is optional and empty by default, so the output is clean",
+          "Can I extract a page from the middle of a scan? Yes — page numbers refer to the PDF's pages, whatever they contain",
+          "Why do my selected pages come back as one file? The splitter builds a single new PDF from your selection; run it once per page for separate files",
+          "Does it work on a phone? Yes — it runs in any modern mobile browser and processes locally on the device",
+        ],
+      },
+      {
+        type: "cta",
+        toolSlug: "pdf-splitter",
+        text: "Pull the exact pages you need out of a PDF — free, nothing uploaded",
+      },
+      {
+        type: "cta",
+        toolSlug: "pdf-compressor",
+        text: "Extracted file still too big to send? Compress it in your browser",
+      },
+      {
+        type: "cta",
+        toolSlug: "pdf-merger",
+        text: "Need pieces joined back together? Combine PDFs in the right order",
+      },
+      {
+        type: "p",
+        text: "For the full walkthrough with every option explained, read the PDF Splitter guide — the whole extraction takes a couple of seconds for a typical document.",
+      },
+    ],
+    relatedTools: ["pdf-splitter", "pdf-compressor", "pdf-merger"],
+    relatedGuides: ["pdf-splitter"],
+  },
+  {
+    slug: "png-vs-jpg-vs-webp",
+    title: "PNG vs JPG vs WebP: Which Format Should You Use?",
+    description:
+      "Transparency, file size, photo quality — how PNG, JPG and WebP compare, which one to pick for each job, and how to convert between them in your browser.",
+    date: "2027-01-13",
+    draft: true,
+    category: "Image Editing",
+    readTime: "8 min read",
+    keywords: [
+      "png vs jpg",
+      "jpg vs png",
+      "webp vs png",
+      "which image format should i use",
+      "image format comparison",
+      "convert png to jpg",
+      "convert jpg to webp",
+    ],
+    intro: [
+      "Every time you export a graphic, save a photo, or upload a screenshot, you pick an image format — usually the one the tool defaults to, which is often the wrong one. The right choice affects how big the file is, whether the background can be transparent, and whether text stays sharp.",
+      "Here's the practical version: how PNG, JPG and WebP differ, a simple rule for picking one, and how to convert between them (with AVIF and PDF export too) using our free Format Converter.",
+    ],
+    blocks: [
+      { type: "h2", text: "The short answer" },
+      {
+        type: "ul",
+        items: [
+          "Photographs and camera images — JPG (or WebP for smaller files on the web)",
+          "Logos, screenshots, text, and anything with flat color — PNG",
+          "Transparency — PNG or WebP; JPG cannot do it",
+          "Website images where size matters — WebP, or AVIF if it's offered in your browser",
+          "Icons for a website — ICO for favicons or a small PNG",
+        ],
+      },
+      { type: "h2", text: "PNG, JPG and WebP in one line each" },
+      {
+        type: "ul",
+        items: [
+          "PNG — lossless: every pixel is kept exactly. Supports transparency. Files are larger, especially for photos",
+          "JPG (JPEG) — lossy: discards detail the eye barely misses to make files much smaller. No transparency. The universal photo format",
+          "WebP — Google's modern format: lossy or lossless, supports transparency, and is often 25–35% smaller than an equivalent JPG at similar quality",
+        ],
+      },
+      { type: "h2", text: "How to choose: four questions" },
+      {
+        type: "ol",
+        items: [
+          "Does it need a transparent background? If yes, PNG (or WebP with transparency). JPG will fill transparent areas with a solid color",
+          "Is it a photo with thousands of colors? JPG or WebP — PNG will be several times larger with no visible benefit",
+          "Is it a screenshot, logo, or graphic with text? PNG — lossy formats smear sharp edges and small letters",
+          "Is it going on a website where page speed matters? WebP is the best default; keep PNG for anything that must stay pixel-perfect",
+        ],
+      },
+      { type: "h2", text: "The other formats you'll meet" },
+      {
+        type: "ul",
+        items: [
+          "AVIF — the newest format, usually the smallest of all for photos. The converter offers it when your browser can create it",
+          "GIF — limited to 256 colors, used for simple animations; for still images it's a poor choice",
+          "BMP — uncompressed and large; only useful for legacy software",
+          "TIFF — lossless master format for print and archiving; big files",
+          "ICO — small icon containers for favicons and desktop shortcuts",
+          "PDF — the converter can also wrap an image into a one-page PDF, handy for upload forms that only accept PDFs",
+        ],
+      },
+      { type: "h2", text: "Step by step: convert an image in your browser" },
+      {
+        type: "ol",
+        items: [
+          "Open the Format Converter — everything happens locally on your device",
+          "Choose or drop your image (any PNG, JPG, WebP or other image your browser can open). The file name appears once it loads",
+          "Pick the Target Format: PNG, JPEG, WebP, AVIF (when your browser supports it), or PDF for a one-page document",
+          "Set Quality for lossy formats — 85–95% is visually identical to the original; 50–70% is fine for thumbnails. The slider is disabled for PNG, which is always lossless",
+          "Optional: use Scaling / Resize (10–200%) — the new resolution in pixels is shown before you export — and the Image Tuning sliders for brightness, contrast, saturation, or grayscale",
+          "Download the converted file and check it opens correctly before deleting the original",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Always convert from the highest-quality original you have. Re-saving a JPG as JPG loses detail each time — convert once, from the source file, and keep that source.",
+      },
+      { type: "h2", text: "Converting a big photo to WebP? Watch the size" },
+      {
+        type: "p",
+        text: "Quality is only half the story. A 4000 × 3000 phone photo stays heavy even as WebP at 90%. If the image is going onto a web page, bring it down to the width it will actually display first — 1200–1600px covers a full-width banner — using the Scaling / Resize slider or the dedicated Image Resizer.",
+      },
+      { type: "h2", text: "Common mistakes" },
+      {
+        type: "ul",
+        items: [
+          "Saving a screenshot as JPG — small text turns fuzzy and colors bleed around edges; PNG stays crisp",
+          "Saving a photo as PNG — a 3MB JPG can become a 15–25MB PNG with zero visible gain",
+          "Using JPG for a logo on a colored background — the transparent area fills with white or another solid color",
+          "Converting PNG to JPG and expecting transparency to survive — it can't; flatten onto a solid color first, or pick PNG/WebP",
+          "Repeated re-saving — each lossy pass degrades a JPG; edit from the original master",
+        ],
+      },
+      { type: "h2", text: "Common questions" },
+      {
+        type: "ul",
+        items: [
+          "Can the converter open HEIC photos from an iPhone? Not in most desktop browsers — export the photo as JPG from the phone first",
+          "Is WebP safe to use on a website? Yes — every current major browser supports it",
+          "Which format is best for printing? Keep photos as JPG at high quality or TIFF, and logos/graphics as PNG",
+          "Does converting change the image's dimensions? Only if you move the Scaling / Resize slider — at its default 100% the pixel size stays the same",
+        ],
+      },
+      {
+        type: "cta",
+        toolSlug: "image-format-converter",
+        text: "Convert between PNG, JPG, WebP and more — free and in-browser",
+      },
+      {
+        type: "cta",
+        toolSlug: "image-resizer",
+        text: "Need exact pixel dimensions too? Resize the image first, then convert",
+      },
+      {
+        type: "p",
+        text: "For every option explained, read the Format Converter guide — or open the tool and convert a test image right now.",
+      },
+    ],
+    relatedTools: ["image-format-converter", "image-resizer", "image-size-predictor"],
+    relatedGuides: ["image-format-converter"],
+  },
+  {
+    slug: "how-to-extract-text-from-image",
+    title: "How to Extract Text from an Image (Free OCR)",
+    description:
+      "Screenshot, scanned page, or photo of a receipt? Turn an image into selectable, copyable text with a free OCR tool that runs right in your browser.",
+    date: "2027-01-20",
+    draft: true,
+    category: "Image Editing",
+    readTime: "7 min read",
+    keywords: [
+      "extract text from image",
+      "image to text",
+      "ocr online",
+      "free ocr",
+      "photo to text",
+      "convert image to text",
+      "screenshot to text",
+    ],
+    intro: [
+      "Some of the most useful text you deal with isn't text at all — it's pixels. A screenshot of a message someone sent you, a scanned letter, a photo of a receipt, the ingredients on a box. You can see the words, but you can't select, copy, or quote them.",
+      "Optical character recognition (OCR) reads the letters in an image and turns them back into editable text. This guide shows how to do it for free with our Image OCR Extractor, which runs entirely in your browser, and how to get clean results even from imperfect photos.",
+    ],
+    blocks: [
+      { type: "h2", text: "When OCR saves you time" },
+      {
+        type: "ul",
+        items: [
+          "Screenshots — copy text out of an image, a slide, or a chat screenshot you can't otherwise select",
+          "Scanned documents and letters — retype less; run the scan through OCR and fix a few typos instead",
+          "Receipts and invoices — pull the items, dates and totals into a spreadsheet or an expense form",
+          "Photos of signs, labels, and book pages — turn a quick photo into a paragraph you can paste",
+          "Forms and printed cards — grab names, addresses, and reference numbers without typing them by hand",
+        ],
+      },
+      { type: "h2", text: "How it works (and where it struggles)" },
+      {
+        type: "p",
+        text: "The extractor uses a real OCR engine (Tesseract, the open-source recognition engine) running inside your browser tab. It looks at shapes and recognises characters line by line. Printed text on a clean background — a screenshot, a crisp scan — comes out nearly perfect. It struggles with handwriting, decorative fonts, photos taken at an angle, low light, and tiny text.",
+      },
+      { type: "h2", text: "Step by step: turn an image into text" },
+      {
+        type: "ol",
+        items: [
+          "Open the Image OCR Extractor — the image is processed on your own device",
+          "Upload or drag in your image (PNG, JPG, and other image formats). Wait for the preview to appear",
+          "Choose the Primary Language — pick the language the text is written in, not your browser's language, for the best accuracy",
+          "Tune the engine if needed: the B&W Filter converts the image to grayscale (usually better for text), Sharpness adjusts contrast, Noise Gate cleans up background speckle (leave it on AUTO for clean images), and Invert Colors helps with light text on a dark background",
+          "Click Extract Text. The first run downloads the OCR engine and language data — the actual processing happens in your browser",
+          "The text appears in the Result panel, where you can copy it, or download it as a .txt file or a PDF",
+        ],
+      },
+      {
+        type: "tip",
+        text: "The single biggest accuracy upgrade is a clean crop: remove borders, backgrounds, and anything that isn't text before uploading. A tight crop of a straight, well-lit page beats every slider setting.",
+      },
+      { type: "h2", text: "Languages you can read" },
+      {
+        type: "ul",
+        items: [
+          "English, Spanish, French, German, Italian, Portuguese",
+          "Chinese (Simplified and Traditional), Japanese, Korean",
+          "Arabic, Russian, Hindi",
+        ],
+      },
+      {
+        type: "p",
+        text: "Select one language per run. Mixed-language documents work best when you extract each language separately and join the results.",
+      },
+      { type: "h2", text: "Getting better results from poor photos" },
+      {
+        type: "ul",
+        items: [
+          "Straighten the photo — skewed lines are the most common reason OCR misreads words. Shoot directly above the page, not from an angle",
+          "Get closer — text should be large and sharp. If it looks small and soft on your screen, the engine sees the same blur",
+          "Shoot with even light — avoid harsh shadows across the page and glare spots from a flash",
+          "Try the B&W Filter on and off — it usually helps on coloured or noisy backgrounds, but can hurt faint pencil or light fonts",
+          "Upscale a tiny image first — our Image Upscaler can enlarge a small screenshot or low-resolution photo before OCR",
+        ],
+      },
+      { type: "h2", text: "Text inside a PDF instead?" },
+      {
+        type: "p",
+        text: "The OCR Extractor takes images, not PDFs. For a text-based PDF — one exported from Word or a browser — use the PDF Text Extractor, which reads the text layer directly. If a PDF is a scan (each page is just a picture), save its pages as images or screenshot them and run each one through OCR.",
+      },
+      { type: "h2", text: "Is my image uploaded anywhere?" },
+      {
+        type: "p",
+        text: "No. After the engine files load, recognition runs entirely inside the browser tab — your image never leaves your device. That makes it safe for scanned letters, receipts, and work documents.",
+      },
+      { type: "h2", text: "Common questions" },
+      {
+        type: "ul",
+        items: [
+          "Can it read handwriting? Only very neat, block handwriting — OCR is built for printed text. Expect to correct most handwritten words by hand",
+          "Why did the first run take longer? The browser downloads the recognition engine and language data on first use; later runs start immediately",
+          "What file types can I upload? Any image your browser can open — PNG, JPG/JPEG, WebP, GIF, BMP and similar",
+          "Can I get the text as a file? Yes — download it as plain text (.txt) or as a simple PDF",
+        ],
+      },
+      {
+        type: "cta",
+        toolSlug: "image-ocr-extractor",
+        text: "Turn any image into copyable text — free, in your browser",
+      },
+      {
+        type: "cta",
+        toolSlug: "pdf-text-extractor",
+        text: "Text in a PDF instead? Pull the words out of the document",
+      },
+      {
+        type: "cta",
+        toolSlug: "image-upscaler",
+        text: "Tiny or blurry image? Enlarge it first for cleaner recognition",
+      },
+      {
+        type: "p",
+        text: "For every setting explained step by step, read the Image OCR Extractor guide — then open the tool and try it on your next screenshot.",
+      },
+    ],
+    relatedTools: ["image-ocr-extractor", "pdf-text-extractor", "image-upscaler"],
+    relatedGuides: ["image-ocr-extractor"],
+  },
+  {
+    slug: "how-to-remove-background-noise-from-audio",
+    title: "How to Remove Background Noise from Audio (Free)",
+    description:
+      "Fan hiss, electrical hum, or room noise ruining a recording? Clean up audio in your browser — pick the noise type, hear the before/after, download WAV.",
+    date: "2027-01-27",
+    draft: true,
+    category: "Video & Audio",
+    readTime: "7 min read",
+    keywords: [
+      "remove background noise from audio",
+      "remove noise from recording",
+      "audio noise reducer",
+      "remove hiss from audio",
+      "remove hum from audio",
+      "denoise audio free",
+      "clean up voice recording",
+    ],
+    intro: [
+      "The room was quiet when you recorded — and then you play it back and hear the laptop fan, the fridge, a faint electrical buzz. Every microphone picks up more of the room than you notice while speaking, and a recording with a constant hiss sounds amateur even when the content is good.",
+      "This guide shows how to clean it up with our free Noise Cleaner, which runs in your browser: how to pick the right noise type and filter, how to judge the result by ear, and what noise reduction can realistically fix.",
+    ],
+    blocks: [
+      { type: "h2", text: "What kind of noise is in your recording?" },
+      {
+        type: "ul",
+        items: [
+          "Hiss — a steady high-frequency \"shhh\" from fan noise, cheap preamps, or tape. The most common noise in home recordings",
+          "Hum — a low, steady buzz from electrical mains (50 Hz in most of the world, 60 Hz in North America). You'll recognise it as a drone under the whole recording",
+          "Background — general room tone: distant traffic, murmurs, the sound of an untreated room",
+          "Wind — low-frequency rumble from air hitting the microphone, common outdoors and near vents",
+          "Click — sharp clicks, pops, or mouth clicks that stand out against the speech",
+        ],
+      },
+      {
+        type: "p",
+        text: "The Noise Cleaner's Auto mode analyses the frequency content of your audio and picks the most likely type — but if you know what the noise sounds like, choosing it yourself often gives a cleaner result.",
+      },
+      { type: "h2", text: "Step by step: clean up audio in your browser" },
+      {
+        type: "ol",
+        items: [
+          "Open the Noise Cleaner — the file is processed locally, nothing is uploaded",
+          "Upload your recording (any audio format your browser can play). The tool draws the waveform and a frequency spectrum",
+          "Check the Noise Type: leave it on Auto, or pick Hiss, Hum, Background, Wind, or Click to match what you hear",
+          "Pick a Cleaning Algorithm — Combined (the default) applies several filters for general use; the others target specific problems (see below)",
+          "Set Cleaning Intensity between 10% and 100% — it starts at 70%. Lower goes gentler, higher removes more noise",
+          "Listen to both versions with Play Original and Play Cleaned, and compare the waveforms as you change settings — the preview updates after each adjustment",
+          "When you're happy, click Download Cleaned Audio. The result saves as a WAV file",
+        ],
+      },
+      {
+        type: "tip",
+        text: "Start your recording with a second or two of room noise before you speak. The cleaner estimates the noise floor from the beginning of the clip, so a quiet lead-in helps it recognise exactly what to remove.",
+      },
+      { type: "h2", text: "Which algorithm should you choose?" },
+      {
+        type: "ul",
+        items: [
+          "Combined — the default: layers several filters scaled by intensity. Best starting point when you're not sure what the noise is",
+          "Spectral — subtracts the noise based on a frequency analysis; good for steady hiss and general background noise",
+          "High-Pass — removes low-frequency sound; the right choice for wind rumble and handling noise",
+          "Notch — targets a single frequency, specifically the 50/60 Hz hum from electrical mains",
+          "Adaptive — reduces noise dynamically based on signal strength; gentle, good when the noise varies through the recording",
+        ],
+      },
+      {
+        type: "p",
+        text: "If you picked a specific noise type and the result still sounds noisy, try Combined or raise the intensity. If the voice starts to sound thin, hollow, or \"underwater\", you've overshot — lower the intensity or switch to a gentler algorithm.",
+      },
+      { type: "h2", text: "How much can noise reduction actually fix?" },
+      {
+        type: "ul",
+        items: [
+          "Steady noise — hiss, hum, fan drone: this is exactly what noise reduction is good at; expect a clear improvement",
+          "Variable noise — a passing car, a dog barking, someone talking in the next room: only partly reduced; the tool can't separate voices from other voices",
+          "Echo and reverb — an untreated room's echo isn't noise; it needs recording changes, not filtering",
+          "Clipping — if the recording distorted at the microphone, the damage is already in the waveform",
+        ],
+      },
+      { type: "h2", text: "About the WAV download" },
+      {
+        type: "p",
+        text: "The cleaned track downloads as an uncompressed WAV file, so there is no further quality loss after cleaning. That makes it ideal for editing in any audio or video editor — just remember WAV files are larger than MP3, so convert or compress before sending if size matters.",
+      },
+      { type: "h2", text: "Common questions" },
+      {
+        type: "ul",
+        items: [
+          "Will it change my voice? At moderate intensity, no — it reduces the noise floor under the voice. Push the intensity too high and the voice can sound thin, so always compare Original and Cleaned",
+          "Is my audio uploaded to a server? No — loading, processing, and exporting all happen in your browser tab",
+          "Can I clean audio from a video? Yes — extract the audio track from the video first with the Audio Stripper, clean the audio, then put it back in your editor",
+          "Can I edit the cleaned recording further? Yes — trim it with the Podcast Clip Cutter, or adjust speed and pitch afterwards",
+        ],
+      },
+      {
+        type: "cta",
+        toolSlug: "noise-cleaner",
+        text: "Remove hiss, hum and room noise — free, in your browser",
+      },
+      {
+        type: "cta",
+        toolSlug: "audio-stripper",
+        text: "Noise in a video's audio? Pull the audio track out first",
+      },
+      {
+        type: "cta",
+        toolSlug: "podcast-clip-cutter",
+        text: "Cleaned up? Now trim the recording to the good part",
+      },
+      {
+        type: "p",
+        text: "For every control explained, read the Noise Cleaner guide — or open the tool and test it on a recording you already have.",
+      },
+    ],
+    relatedTools: ["noise-cleaner", "audio-stripper", "podcast-clip-cutter"],
+    relatedGuides: ["noise-cleaner"],
+  },
 ];
+
+export const publishedPosts: BlogPost[] = blogPosts.filter((p) => !p.draft);
