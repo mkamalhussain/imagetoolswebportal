@@ -1593,4 +1593,77 @@ export const imageToolContent: Record<string, ToolContent> = {
       },
     ],
   },
+  "image-to-pdf": {
+    overview:
+      "The Image to PDF Converter turns a set of images into one PDF document, one image per page, without installing anything. You can add JPG, PNG, WebP, GIF, BMP and other images your browser can open, arrange them in the order you want, and choose whether each page matches its image or uses a standard A4 or US Letter sheet with a margin and auto, portrait, or landscape orientation. Images are re-encoded as JPEG at the quality you pick (90 percent by default), so you can keep the file small for email or sharp for print. Everything runs locally in your browser: your images are never uploaded to a server.",
+    features: [
+      "Combine multiple images into a single PDF, one image per page",
+      "Accepts JPG, PNG, WebP, GIF, BMP and other browser-supported images",
+      "Reorder pages with up and down arrows, remove individual images, or clear all",
+      "Page size options: match each image, A4, or US Letter",
+      "Orientation: auto per image, portrait, or landscape",
+      "Adjustable margin from 0 to 30 mm on A4 and US Letter pages",
+      "Image quality slider from 40 to 100 percent",
+      "Runs entirely in your browser with no uploads and no signup",
+    ],
+    steps: [
+      {
+        title: "Add Your Images",
+        text: "Click \"Choose Images\" or drop files onto the upload box. Select several images at once — each one becomes a page in the PDF, in the order you add them.",
+      },
+      {
+        title: "Arrange the Page Order",
+        text: "Use the up and down arrows next to each image in the Pages list to change its order. The number badge on the left shows which page it will become. Remove any image with the ✕ button.",
+      },
+      {
+        title: "Choose Page Size and Orientation",
+        text: "Keep \"Match each image\" if you want every page to be the exact size of its image, or pick A4 or US Letter. For standard pages, choose Auto orientation (landscape for wide images) or force Portrait or Landscape for every page.",
+      },
+      {
+        title: "Set Margin and Image Quality",
+        text: "For A4 or US Letter pages, drag the Margin slider between 0 and 30 mm. Then set Image Quality: 90 percent is a good balance, while 70–80 percent gives a smaller file for email. Transparent areas are flattened onto white.",
+      },
+      {
+        title: "Create the PDF",
+        text: "Click \"Create PDF\". The tool renders each image, embeds it as a JPEG, and fits it centered on its page. Larger images or long lists take a few seconds longer.",
+      },
+      {
+        title: "Download Your PDF",
+        text: "When the green panel appears, click \"Download PDF\". The file is named after your first image and saved directly to your device.",
+      },
+    ],
+    useCases: [
+      "A student photographs three handwritten pages and combines them into one PDF to submit online.",
+      "A freelancer turns receipts and invoices into a single PDF for an expense report.",
+      "A seller combines product photos into a compact PDF catalog to email to a customer.",
+      "A job applicant merges a scanned ID and a certificate into one upload-ready PDF.",
+      "A designer exports a set of mockups as a multi-page PDF for a client presentation.",
+    ],
+    faqs: [
+      {
+        q: "Are my images uploaded to convert them to PDF?",
+        a: "No. The images are read from your device and processed entirely in your browser using local canvas rendering and PDF generation. Nothing is sent to a server.",
+      },
+      {
+        q: "Which image formats can I add?",
+        a: "Any image your browser can display — JPG, PNG, WebP, GIF, BMP, and more. HEIC photos from an iPhone usually cannot be opened in desktop browsers, so export them as JPG first.",
+      },
+      {
+        q: "What happens to transparent PNG backgrounds?",
+        a: "Transparent areas are filled with white when each image is embedded, so logos and cut-out images sit on a clean white page instead of a black or checkered one.",
+      },
+      {
+        q: "Does the converter reduce the quality of my images?",
+        a: "Each image is re-encoded as JPEG at the Image Quality you choose. At 90–100 percent the result looks essentially identical to the original; lower values make the PDF smaller. Raise the quality slider for text screenshots or print documents.",
+      },
+      {
+        q: "How are images sized on A4 or US Letter pages?",
+        a: "Each image is scaled down (or up) to fit inside the page minus the margin, keeping its aspect ratio, and is centered both horizontally and vertically. Nothing is cropped.",
+      },
+      {
+        q: "Is the Image to PDF Converter free?",
+        a: "Yes. It is completely free with no signup, no account, and no watermark on the pages you create.",
+      },
+    ],
+  },
 };

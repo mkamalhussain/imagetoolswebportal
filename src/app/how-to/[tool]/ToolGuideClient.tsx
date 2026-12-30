@@ -2477,6 +2477,53 @@ const toolGuides: Record<string, {
     ],
     relatedTools: ['video-trimmer', 'clip-joiner', 'subtitle-burner'],
   },
+  'image-to-pdf': {
+    title: 'How to Convert Images to PDF',
+    description: 'Learn how to combine JPG, PNG and WebP images into a single PDF document with the page size, orientation, margins and quality you want.',
+    difficulty: 'Beginner',
+    timeRequired: '2-5 minutes',
+    steps: [
+      {
+        title: 'Add Your Images',
+        description: 'Click "Choose Images" or drag and drop files onto the upload box. You can select several images at once — each one becomes one page of the PDF.',
+        tip: 'JPG, PNG, WebP, GIF and BMP work. For HEIC photos from an iPhone, export them as JPG from the phone first.',
+      },
+      {
+        title: 'Arrange the Page Order',
+        description: 'Use the up and down arrows in the Pages list to reorder images. The numbered badge shows which page each image will become, and the ✕ button removes an image.',
+        tip: 'The page order is exactly the order shown in the list, top to bottom.',
+      },
+      {
+        title: 'Pick a Page Size and Orientation',
+        description: 'Choose "Match each image" to make every page the exact size of its picture, or pick A4 or US Letter. With a standard size, orientation can be Auto (landscape for wide images), Portrait, or Landscape.',
+        tip: 'Use "Match each image" for screenshots and web graphics; use A4 or US Letter for documents you plan to print.',
+      },
+      {
+        title: 'Adjust Margin and Quality',
+        description: 'For A4 and US Letter pages, drag the Margin slider (0–30 mm). Then choose Image Quality: 90% is a good balance, and 70–80% shrinks the file for email.',
+        tip: 'Transparent areas are filled with white, so logos and cut-out images sit on a clean page.',
+      },
+      {
+        title: 'Create the PDF',
+        description: 'Click "Create PDF". Each image is rendered, re-encoded as JPEG at your chosen quality, and fitted centered on its page without cropping.',
+        tip: 'Wait for the green "Your PDF is ready" panel before downloading — long lists take a few seconds.',
+      },
+      {
+        title: 'Download the PDF',
+        description: 'Click "Download PDF" to save the file, which is named after your first image. Everything happens in your browser — the images never leave your device.',
+        tip: 'Preview the downloaded PDF before deleting your source images.',
+      },
+    ],
+    tips: [
+      'Keep images similar in orientation to avoid a mix of portrait and landscape pages',
+      'Use 90% quality or higher for text screenshots so letters stay sharp',
+      'Lower the quality to 70–80% when the PDF is only going to be emailed',
+      'Leave a 10 mm margin on A4 pages so content is not clipped by printers',
+      'Reorder the list before creating the PDF — the result is not saved until you download it',
+      'Convert large images with the Image Resizer first if the PDF needs to stay small',
+    ],
+    relatedTools: ['image-resizer', 'image-format-converter', 'pdf-merger'],
+  },
 };
 
 interface ToolGuideClientProps {

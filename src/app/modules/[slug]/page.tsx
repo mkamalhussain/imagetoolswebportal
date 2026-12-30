@@ -32,7 +32,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     'image-ocr-extractor': "Extract text from images using advanced OCR technology. Convert scanned documents, photos, and screenshots into editable text with high accuracy.",
     'image-pixel-sorter': "Create glitch art by sorting pixels based on brightness, color, or other properties. Generate unique visual effects and artistic distortions.",
     'image-puzzle-game': "Turn images into interactive jigsaw puzzles. Challenge yourself or share puzzles with friends. Adjustable difficulty levels and piece counts.",
-    'image-format-converter': "Convert between image formats with advanced options. Transform JPG, PNG, WebP, AVIF, and more while preserving quality and optimizing file sizes.",
+    'image-format-converter': "Convert between image formats with advanced options. Transform JPG, PNG, WebP, AVIF, GIF, BMP, TIFF, ICO, or PDF while preserving quality and optimizing file sizes.",
     'image-hidden-message': "Hide secret messages in images using steganography or reveal hidden content. Perfect for digital watermarking and secure communications.",
     'image-anaglyph-3d': "Create 3D anaglyph images from stereo pairs for red-cyan 3D viewing. Transform regular photos into immersive 3D experiences.",
     'image-resizer': "Resize images with precise control over dimensions, aspect ratio, and quality. Perfect for web optimization, printing, and social media requirements.",
@@ -51,6 +51,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     'infographic-creator': "Design stunning infographics with charts, text, and data visualization. Create professional presentations and visual content for marketing and education.",
     'perspective-correction': "Fix tilted horizons and perspective distortion in architectural and landscape photos. Correct converging lines and geometric distortions.",
     'panorama-stitcher': "Combine multiple overlapping photos into seamless panoramic images. Create wide-angle views from multiple shots with professional stitching.",
+    'image-to-pdf': "Convert JPG, PNG, WebP and other images into a single PDF document. Combine pages, reorder them, choose A4 or US Letter with margins, and download — free in your browser.",
   };
 
   const toolKeywords: Record<string, string[]> = {
@@ -83,6 +84,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     'infographic-creator': ["infographic maker", "data visualization", "chart creator", "presentation maker", "visual content", "information graphics"],
     'perspective-correction': ["perspective correction", "horizon leveling", "geometric correction", "photo straightening", "architecture correction", "distortion correction"],
     'panorama-stitcher': ["panorama maker", "photo stitching", "wide angle photos", "panoramic images", "360 photos", "image stitching"],
+    'image-to-pdf': ["image to pdf", "jpg to pdf", "png to pdf", "convert image to pdf", "combine images into pdf", "images to pdf converter", "photo to pdf"],
   };
 
   const description = toolDescriptions[slug] || module.description;

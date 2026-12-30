@@ -180,4 +180,10 @@ export const modules: ModuleDef[] = [
     description: 'Combine multiple overlapping photos into panoramic images.',
     icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-8 h-8"><rect x="2" y="2" width="20" height="20" rx="3" fill="url(#panoramaGradient)" stroke="#059669" stroke-width="1.5"/><rect x="4" y="6" width="5" height="8" fill="#ffffff"/><rect x="10" y="6" width="5" height="8" fill="#ffffff"/><rect x="16" y="6" width="4" height="8" fill="#ffffff"/><path d="M6 8h1v4H6V8zm6 0h1v4h-1V8zm5 0h1v4h-1V8z" fill="#059669"/><defs><linearGradient id="panoramaGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#059669"/><stop offset="100%" style="stop-color:#10b981"/></linearGradient></defs></svg>'
   },
+  {
+    slug: 'image-to-pdf',
+    title: 'Image to PDF',
+    description: 'Combine JPG, PNG and WebP images into a single PDF document.',
+    icon: '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" class="w-8 h-8"><rect x="2" y="3" width="20" height="18" rx="3" fill="url(#imgToPdfGradient)" stroke="#e11d48" stroke-width="1.5"/><text x="7.5" y="10" text-anchor="middle" font-family="Arial, sans-serif" font-size="4" font-weight="bold" fill="#ffffff">IMG</text><path d="M11 8.5h5m-2 -2l2 2l-2 2" stroke="#ffffff" stroke-width="1.2" stroke-linecap="round" stroke-linejoin="round" fill="none"/><text x="17.5" y="16.5" text-anchor="middle" font-family="Arial, sans-serif" font-size="4" font-weight="bold" fill="#ffffff">PDF</text><rect x="5" y="13.5" width="6" height="1" fill="#ffffff" opacity="0.8"/><rect x="5" y="15.5" width="4" height="1" fill="#ffffff" opacity="0.8"/><defs><linearGradient id="imgToPdfGradient" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" style="stop-color:#e11d48"/><stop offset="100%" style="stop-color:#fb7185"/></linearGradient></defs></svg>'
+  },
 ];

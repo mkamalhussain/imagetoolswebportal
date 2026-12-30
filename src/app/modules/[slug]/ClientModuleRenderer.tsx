@@ -34,6 +34,7 @@ const ImageSizePredictor = dynamic(() => import("@/components/ImageSizePredictor
 const InfographicCreator = dynamic(() => import("@/components/InfographicCreator"), { ssr: false });
 const PerspectiveCorrection = dynamic(() => import("@/components/PerspectiveCorrection"), { ssr: false });
 const PanoramaStitcher = dynamic(() => import("@/components/PanoramaStitcher"), { ssr: false });
+const ImageToPDF = dynamic(() => import("@/components/ImageToPDF"), { ssr: false });
 
 export default function ClientModuleRenderer({ slug }: Props) {
   if (slug === "image-pixel-sorter") {
@@ -122,6 +123,9 @@ export default function ClientModuleRenderer({ slug }: Props) {
   }
   if (slug === "panorama-stitcher") {
     return <PanoramaStitcher />;
+  }
+  if (slug === "image-to-pdf") {
+    return <ImageToPDF />;
   }
   return null;
 }
