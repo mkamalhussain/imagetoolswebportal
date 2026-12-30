@@ -63,7 +63,6 @@ export default function ClipJoiner() {
         ffmpegRef.current = ffmpeg;
 
         ffmpeg.on('log', ({ message }) => {
-          console.log('FFmpeg:', message);
         });
 
         ffmpeg.on('progress', ({ progress }) => {
@@ -75,8 +74,6 @@ export default function ClipJoiner() {
           coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
           wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
         });
-
-        console.log('FFmpeg loaded successfully');
       } catch (err) {
         console.error('Failed to load FFmpeg:', err);
         setError('Failed to load video processing engine. Please refresh the page and try again.');

@@ -95,14 +95,9 @@ export default function AnimatedGifMaker() {
         workerBlobUrlRef.current = url;
         return url;
       } else {
-        console.log("Worker fetch failed with status:", response.status);
       }
     } catch (error) {
-      console.log("Failed to create blob URL, trying direct URL:", error);
     }
-
-    // Fallback to direct URL (might work in some environments)
-    console.log("Using direct worker URL:", workerUrl);
     return workerUrl;
   }
 
@@ -143,7 +138,6 @@ export default function AnimatedGifMaker() {
     if (processed.length > 0) {
     setFrames(prev => {
       const newFrames = [...prev, ...processed];
-      console.log("Setting frames to:", newFrames.length, "frames. Previous length:", prev.length);
       return newFrames;
     });
       setFrameDelays(prev => [...prev, ...processed.map(() => delayMs)]);
@@ -220,8 +214,6 @@ export default function AnimatedGifMaker() {
   }
 
   function clearFrames() {
-    console.log("Clearing frames - was called from:", new Error().stack);
-    console.log("Setting frames to empty array");
     setFrames([]);
     setFrameDelays([]);
     setGifUrl(null);
@@ -266,14 +258,12 @@ export default function AnimatedGifMaker() {
   async function createGif() {
 
     if (!libReady) {
-      console.log("Library not ready yet");
       setStatusType("info");
       setStatusMessage("GIF library is still loading. Please wait a moment and try again.");
       return;
     }
 
     if (!window.GIF) {
-      console.log("window.GIF is not available");
       setStatusType("error");
       setStatusMessage("GIF library failed to load. Please refresh the page and try again.");
       return;
@@ -317,7 +307,6 @@ export default function AnimatedGifMaker() {
       });
 
       gif.on("abort", () => {
-        console.log("GIF generation aborted");
         setGenerating(false);
         setStatusType("error");
         setStatusMessage("GIF generation was cancelled.");
@@ -329,8 +318,6 @@ export default function AnimatedGifMaker() {
         setStatusType("error");
         setStatusMessage("Failed to generate GIF. Try with fewer frames or lower quality.");
       });
-
-      console.log("Starting GIF rendering...");
       gif.render();
 
     } catch (error) {

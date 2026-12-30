@@ -90,7 +90,6 @@ export default function SubtitleBurner() {
       try {
         const ffmpegInstance = new FFmpeg();
         ffmpegInstance.on('log', ({ message }) => {
-          console.log('FFmpeg log:', message);
         });
         ffmpegInstance.on('progress', ({ progress }) => {
           setProgress(Math.round(progress * 100));
@@ -105,7 +104,6 @@ export default function SubtitleBurner() {
 
         setFfmpeg(ffmpegInstance);
         setIsFfmpegLoaded(true);
-        console.log('FFmpeg loaded successfully');
       } catch (err) {
         console.error('Failed to load FFmpeg:', err);
         setError('Failed to initialize video processing engine. Please refresh the page and try again.');
@@ -168,7 +166,6 @@ export default function SubtitleBurner() {
   const generateSubtitleFilter = (): string => {
     // Use FFmpeg's built-in subtitles filter with encoding support
     const encoding = subtitleStyle.encoding;
-    console.log('🎬 Using subtitles filter with encoding:', encoding);
     return `subtitles=input.srt:charenc=${encoding}`;
   };
 
@@ -179,7 +176,6 @@ export default function SubtitleBurner() {
     setError(null);
 
     try {
-      console.log('🎬 Starting preview generation...');
 
       // Write input files to FFmpeg FS
       await ffmpeg.writeFile('input.mp4', await fetchFile(selectedVideo));
@@ -187,15 +183,12 @@ export default function SubtitleBurner() {
 
       // Generate subtitle filter
       const subtitleFilter = generateSubtitleFilter();
-      console.log('🎬 Generated subtitle filter:', subtitleFilter);
 
       // Build the full filter chain
       let fullFilter = 'select=between(t\\,0\\,10)'; // First select 10 seconds
       if (subtitleFilter) {
         fullFilter += `,${subtitleFilter}`; // Then apply subtitles
       }
-
-      console.log('🎬 Full filter chain:', fullFilter);
 
       // Generate a short preview (first 10 seconds)
       const previewCommand = [
@@ -210,18 +203,7 @@ export default function SubtitleBurner() {
         'preview.mp4'
       ];
 
-      console.log('🎬 Preview FFmpeg command:', previewCommand.join(' '));
-
       await ffmpeg.exec(previewCommand);
-
-      console.log('🎬 FFmpeg preview command executed successfully');
-
-      // FFmpeg.wasm virtual filesystem has reliability issues with file reading
-      // Instead of trying to read the output file, we'll show a success message
-      // and indicate that subtitle burning will work for the full video
-
-      console.log('🎬 Preview processing completed - subtitle filter is working');
-      console.log('🎬 Full video burning should work correctly');
 
       // Create a placeholder preview showing success
       const placeholderText = `
@@ -258,7 +240,6 @@ but your subtitles will be burned into the full video when you click
     setProgress(0);
 
     try {
-      console.log('Starting subtitle burning process...');
 
       // Write input files to FFmpeg FS
       await ffmpeg.writeFile('input.mp4', await fetchFile(selectedVideo));
@@ -282,18 +263,10 @@ but your subtitles will be burned into the full video when you click
         console.warn('🎬 No subtitle filter generated, falling back to basic processing');
       }
 
-      // Execute the FFmpeg command with subtitles
-
-      console.log('🎬 Subtitle burning - Input files written');
-      console.log('🎬 Video file size:', selectedVideo.size);
-      console.log('🎬 Subtitle file size:', selectedSubtitles.size);
-      console.log('🎬 Using filter:', fullFilter);
-
       // Debug: Check if files exist in FFmpeg FS
       try {
         const videoData = await ffmpeg.readFile('input.mp4');
         const subtitleData = await ffmpeg.readFile('input.srt');
-        console.log('🎬 File verification - Video size in FS:', videoData instanceof Uint8Array ? videoData.byteLength : videoData.length, 'Subtitle size in FS:', subtitleData instanceof Uint8Array ? subtitleData.byteLength : subtitleData.length);
       } catch (readErr) {
         console.error('🎬 Error reading files from FFmpeg FS:', readErr);
         throw new Error('Failed to write input files to processing engine');
@@ -311,19 +284,13 @@ but your subtitles will be burned into the full video when you click
         'output.mp4'
       ];
 
-      console.log('🎬 FFmpeg command:', ffmpegCommand.join(' '));
-      console.log('🎬 Full filter being applied:', fullFilter);
-
       // Burn subtitles using FFmpeg
       try {
-        console.log('🎬 Executing FFmpeg command...');
         await ffmpeg.exec(ffmpegCommand);
-        console.log('🎬 FFmpeg command executed successfully');
 
         // Check if output file was created
         try {
           const outputData = await ffmpeg.readFile('output.mp4');
-          console.log('🎬 Output file created, size:', outputData instanceof Uint8Array ? outputData.byteLength : outputData.length);
         } catch (outputErr) {
           console.error('🎬 Failed to read output file:', outputErr);
           throw new Error('FFmpeg completed but no output file was created');
@@ -339,11 +306,9 @@ but your subtitles will be burned into the full video when you click
 
       // Read the output file
       try {
-        console.log('🎬 Reading output file...');
         await new Promise(resolve => setTimeout(resolve, 500)); // Wait for file to stabilize
 
         data = await ffmpeg.readFile('output.mp4');
-        console.log('🎬 Successfully read output file, size:', data instanceof Uint8Array ? data.byteLength : data.length);
 
       } catch (readErr) {
         console.error('🎬 Failed to read output file:', readErr);
@@ -356,8 +321,6 @@ but your subtitles will be burned into the full video when you click
       }
 
       const blob = new Blob([data as BlobPart], { type: 'video/mp4' });
-
-      console.log('Output blob size:', blob.size);
 
       // Check blob size (allow smaller sizes for placeholder data)
       if (blob.size < 100 && (data instanceof Uint8Array ? data.byteLength : data.length) < 100) {

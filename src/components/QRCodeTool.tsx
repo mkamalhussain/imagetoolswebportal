@@ -27,8 +27,6 @@ export default function QRCodeTool() {
 
   // Generate QR Code
   const generateQR = useCallback(async () => {
-    console.log("generateQR called with text:", qrText);
-    console.log("embedLogo:", embedLogo, "logoImage available:", !!logoImage);
 
     if (!qrText.trim()) {
       setError("Please enter text or URL to generate QR code");
@@ -56,8 +54,6 @@ export default function QRCodeTool() {
         return;
       }
 
-      console.log("Generating QR code with text:", qrText);
-
       // Generate QR code as image data URL (larger size for better quality)
       const qrDataUrl = await QRCode.toDataURL(qrText, {
         width: 600,
@@ -68,12 +64,9 @@ export default function QRCodeTool() {
         }
       });
 
-      console.log("QR data URL generated, length:", qrDataUrl.length);
-
       // Load the QR code image
       const qrImg = new Image();
       qrImg.onload = () => {
-        console.log("QR image loaded, drawing to canvas");
 
         // Set canvas size to match QR code
         canvas.width = 600;
@@ -102,7 +95,6 @@ export default function QRCodeTool() {
 
         // Create final data URL
         const finalDataUrl = canvas.toDataURL('image/png');
-        console.log("Final QR image URL generated, setting state");
         setQrImageUrl(finalDataUrl);
       };
 
@@ -123,7 +115,6 @@ export default function QRCodeTool() {
 
   // Scan QR Code from uploaded image
   const scanQR = useCallback(async (file: File) => {
-    console.log("scanQR called with file:", file.name, "size:", file.size);
 
     setIsProcessing(true);
     setError("");
@@ -144,8 +135,6 @@ export default function QRCodeTool() {
         setError("Canvas not available. Please refresh the page and try again.");
         return;
       }
-
-      console.log("Canvas ready for scanning, dimensions:", canvas.width, canvas.height);
 
       const ctx = canvas.getContext("2d");
       if (!ctx) {
@@ -209,8 +198,6 @@ export default function QRCodeTool() {
             setError("Failed to read image data for scanning");
             return;
           }
-
-          console.log("Scanning QR code at full resolution:", originalWidth, "x", originalHeight);
 
           // Scan for QR code using full-resolution data
           const code = jsQR(imageData.data, imageData.width, imageData.height);

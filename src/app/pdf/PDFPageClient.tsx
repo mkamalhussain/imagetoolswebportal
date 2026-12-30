@@ -36,7 +36,7 @@ function PDFModuleRenderer({ slug }: PDFModuleRendererProps) {
       case "pdf-text-extractor":
         return <PDFTextExtractor />;
       default:
-        return <p className="text-gray-700">This PDF tool is coming soon.</p>;
+        return null;
     }
   };
 

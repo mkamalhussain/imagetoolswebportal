@@ -46,7 +46,6 @@ export default function FrameGrabber() {
       try {
         const ffmpegInstance = new FFmpeg();
         ffmpegInstance.on('log', ({ message }) => {
-          console.log('FrameGrabber FFmpeg:', message);
         });
 
         ffmpegInstance.on('progress', ({ progress: ffmpegProgress }) => {

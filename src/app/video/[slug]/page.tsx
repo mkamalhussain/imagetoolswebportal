@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import VideoModuleRenderer from "@/components/VideoModuleRenderer";
 import { videoModules } from "@/data/videoModules";
 import { getToolContent } from "@/data/toolContent";
@@ -85,7 +86,7 @@ export default async function VideoToolPage({ params }: PageProps) {
   const module = videoModules.find(m => m.slug === slug);
 
   if (!module) {
-    return <VideoModuleRenderer slug={slug} />;
+    notFound();
   }
 
   // Schema markup for SoftwareApplication

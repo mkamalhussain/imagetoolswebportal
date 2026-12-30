@@ -22,23 +22,17 @@ export default function Layout({ children }: LayoutProps) {
   useEffect(() => {
     const applyTheme = (shouldBeDark: boolean) => {
       const html = document.documentElement;
-      console.log('Applying theme:', shouldBeDark ? 'dark' : 'light');
       
       if (shouldBeDark) {
         html.classList.add('dark');
       } else {
         html.classList.remove('dark');
       }
-      
-      console.log('Theme applied - HTML classes:', html.className);
-      console.log('Has dark class?', html.classList.contains('dark'));
     };
 
     const savedTheme = localStorage.getItem('theme');
     const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
     const shouldBeDark = savedTheme === 'dark' || (!savedTheme && prefersDark);
-
-    console.log('Initializing theme:', { savedTheme, prefersDark, shouldBeDark });
     setIsDarkMode(shouldBeDark);
     applyTheme(shouldBeDark);
 
@@ -46,7 +40,6 @@ export default function Layout({ children }: LayoutProps) {
     const handleStorageChange = (e: StorageEvent) => {
       if (e.key === 'theme') {
         const newTheme = e.newValue === 'dark';
-        console.log('Storage change detected:', newTheme ? 'dark' : 'light');
         setIsDarkMode(newTheme);
         applyTheme(newTheme);
       }
@@ -55,7 +48,6 @@ export default function Layout({ children }: LayoutProps) {
     // Listen for custom theme change events
     const handleThemeChange = () => {
       const currentTheme = document.documentElement.classList.contains('dark');
-      console.log('Theme change event - current theme:', currentTheme ? 'dark' : 'light');
       setIsDarkMode(currentTheme);
     };
 

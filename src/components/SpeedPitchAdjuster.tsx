@@ -301,13 +301,10 @@ export default function SpeedPitchAdjuster() {
 
   // Load and decode audio file
   const handleFileSelect = async (file: File) => {
-    console.log('🎵 FILE SELECT HANDLER CALLED with file:', file.name, 'type:', file.type);
     if (!file.type.startsWith('audio/')) {
-      console.log('❌ File type not audio:', file.type);
       setError('Please select an audio file');
       return;
     }
-    console.log('✅ File type is audio, proceeding...');
 
     setError(null);
     setSelectedFile(file);
@@ -319,20 +316,12 @@ export default function SpeedPitchAdjuster() {
       }
 
       const arrayBuffer = await file.arrayBuffer();
-      console.log('🎵 FILE SELECTED - decoding audio data...');
       const buffer = await audioContext.decodeAudioData(arrayBuffer);
-      console.log('🎵 AUDIO DECODED - setting buffers:', {
-        length: buffer.length,
-        sampleRate: buffer.sampleRate,
-        channels: buffer.numberOfChannels
-      });
 
       setOriginalAudioBuffer(buffer);
-      console.log('🎵 SET originalAudioBuffer');
 
       // Immediately set processed buffer to original (will be updated by processAudio)
       setProcessedAudioBuffer(buffer);
-      console.log('🎵 SET processedAudioBuffer - download button should now appear');
 
       // Generate and store original waveform
       const origWaveform = generateWaveformData(buffer);
@@ -726,8 +715,6 @@ export default function SpeedPitchAdjuster() {
     try {
       let processedBuffer = buffer;
 
-      console.log('🎵 Processing audio - speed:', speedValue, 'pitch:', pitchValue);
-
       // Always start with the original buffer
       processedBuffer = buffer;
 
@@ -844,14 +831,6 @@ export default function SpeedPitchAdjuster() {
         effectsBuffer = buffer;
       }
 
-      console.log('Setting processed audio buffer:', {
-        exists: !!effectsBuffer,
-        length: effectsBuffer.length,
-        sampleRate: effectsBuffer.sampleRate,
-        channels: effectsBuffer.numberOfChannels,
-        hasAudioData: hasAudioData
-      });
-
       setProcessedAudioBuffer(effectsBuffer);
 
       // Generate and store processed waveform
@@ -864,44 +843,23 @@ export default function SpeedPitchAdjuster() {
         drawWaveform(procWaveform);
       }
 
-      console.log('Audio processed successfully:', {
-        originalLength: buffer.length,
-        processedLength: effectsBuffer.length,
-        sampleRate: effectsBuffer.sampleRate,
-        channels: effectsBuffer.numberOfChannels,
-        hasAudioData: hasAudioData
-      });
-
     } catch (err) {
       console.error('❌ Error processing audio:', err);
       setError(`Failed to process audio: ${err instanceof Error ? err.message : 'Unknown error'}. Using original audio.`);
       // Fallback: use original buffer
       setProcessedAudioBuffer(buffer);
-      console.log('🎵 Fallback: Using original buffer due to processing error');
     }
   }, [audioContext, showingOriginalWaveform, audioEffects, selectedCreativeEffect, applyAudioEffects, applyCreativeEffect]);
 
   // Debug download button visibility
   useEffect(() => {
-    console.log('🎵 DOWNLOAD BUTTON VISIBILITY CHECK:', {
-      selectedFile: !!selectedFile,
-      processedAudioBuffer: !!processedAudioBuffer,
-      shouldShowButton: !!(selectedFile && processedAudioBuffer)
-    });
   }, [selectedFile, processedAudioBuffer]);
 
   // Process audio whenever original buffer or settings change
   useEffect(() => {
-    console.log('🎵 USEEFFECT TRIGGERED - checking conditions:', {
-      hasOriginalBuffer: !!originalAudioBuffer,
-      speed,
-      pitch
-    });
     if (originalAudioBuffer) {
-      console.log('🎵 Processing audio - original buffer loaded or settings changed');
       processAudio(originalAudioBuffer, speed, pitch);
     } else {
-      console.log('🎵 No original buffer yet');
     }
   }, [originalAudioBuffer, speed, pitch, processAudio]);
 
@@ -1086,35 +1044,21 @@ export default function SpeedPitchAdjuster() {
   // Download processed audio
   const downloadProcessed = async () => {
     const timestamp = new Date().toISOString();
-    console.log(`🎵 ========== DOWNLOAD FUNCTION STARTED at ${timestamp} ==========`);
-    console.log('🎵 DOWNLOAD FUNCTION CALLED - checking conditions');
-    console.log('🚨🚨🚨 DOWNLOAD BUTTON CLICKED - THIS SHOULD APPEAR 🚨🚨🚨');
-    console.log('🕐 Timestamp:', timestamp);
 
     if (!selectedFile) {
-      console.log('❌ No file selected');
       setError('No file selected.');
       return;
     }
 
     if (isProcessing) {
-      console.log('⏳ Processing is still in progress, waiting...');
       setError('Please wait for processing to complete before downloading.');
       return;
     }
 
     // Use processed buffer if available, otherwise use original
     const bufferToDownload = processedAudioBuffer || originalAudioBuffer;
-    console.log('🎵 Buffer selection:', {
-      hasProcessed: !!processedAudioBuffer,
-      hasOriginal: !!originalAudioBuffer,
-      usingProcessed: !!processedAudioBuffer,
-      usingOriginal: !processedAudioBuffer && !!originalAudioBuffer,
-      isProcessing
-    });
 
     if (!bufferToDownload) {
-      console.log('❌ No audio data available to download');
       setError('No audio data available to download. Please upload and process an audio file first.');
       return;
     }
@@ -1123,14 +1067,6 @@ export default function SpeedPitchAdjuster() {
     setError(null);
 
     try {
-      console.log('=== DOWNLOAD DEBUG ===');
-      console.log('Buffer to download:', {
-        exists: !!bufferToDownload,
-        length: bufferToDownload?.length || 'N/A',
-        sampleRate: bufferToDownload?.sampleRate || 'N/A',
-        channels: bufferToDownload?.numberOfChannels || 'N/A',
-        duration: bufferToDownload ? bufferToDownload.length / bufferToDownload.sampleRate : 'N/A'
-      });
 
       // Check if buffer has valid data
       let hasValidData = false;
@@ -1145,7 +1081,6 @@ export default function SpeedPitchAdjuster() {
           }
         }
       }
-      console.log('Buffer validation:', { hasValidData, bufferLength: bufferToDownload?.length });
 
       // If buffer appears empty, warn the user
       if (!hasValidData) {
@@ -1168,30 +1103,14 @@ export default function SpeedPitchAdjuster() {
             }
           }
           totalSamplesWithData += channelSamples;
-          console.log(`Channel ${ch} has ${channelSamples} non-zero samples`);
           if (hasData) break;
         }
-        console.log('Buffer validation:', {
-          hasData,
-          totalSamplesWithData,
-          bufferLength: bufferToDownload.length,
-          channels: bufferToDownload.numberOfChannels
-        });
 
         if (!hasData) {
           console.warn('⚠️ Buffer appears to have no audio data - this will create an empty file');
         }
       }
-
-      // Convert AudioBuffer to WAV
-      console.log('🎵 Starting WAV conversion...');
       const wavBuffer = audioBufferToWav(bufferToDownload);
-      console.log('🎵 WAV buffer created:', {
-        byteLength: wavBuffer.byteLength,
-        expectedSize: bufferToDownload ? 44 + bufferToDownload.length * bufferToDownload.numberOfChannels * 2 : 'N/A',
-        isTooSmall: wavBuffer.byteLength < 44,
-        isEmpty: wavBuffer.byteLength === 44
-      });
 
       if (wavBuffer.byteLength < 44) {
         console.error('❌ WAV buffer is too small - header incomplete!');
@@ -1202,17 +1121,7 @@ export default function SpeedPitchAdjuster() {
       if (wavBuffer.byteLength < 44) {
         throw new Error('Invalid WAV buffer generated');
       }
-
-      // Create blob with correct MIME type
-      console.log('🎵 Creating blob from WAV buffer...');
       const blob = new Blob([wavBuffer], { type: 'audio/wav' });
-      console.log('🎵 Blob created:', {
-        size: blob.size,
-        type: blob.type,
-        expectedSize: wavBuffer.byteLength,
-        sizeMatches: blob.size === wavBuffer.byteLength,
-        isEmpty: blob.size === 44
-      });
 
       if (blob.size !== wavBuffer.byteLength) {
         console.warn('⚠️ Blob size mismatch:', blob.size, 'vs expected', wavBuffer.byteLength);
@@ -1232,45 +1141,32 @@ export default function SpeedPitchAdjuster() {
       const effectsString = effects.length > 0 ? '_' + effects.slice(0, 3).join('_') : '';
       const filename = `processed_${originalName}${effectsString}.wav`;
 
-      console.log('🎵 Attempting download:', { filename, blobSize: blob.size });
-
       // Try multiple download methods
       try {
-        // Method 1: Direct blob download
-        console.log('🎵 Method 1: Direct blob download');
         const url = URL.createObjectURL(blob);
-        console.log('🎵 Blob URL created:', url);
 
         const a = document.createElement('a');
         a.href = url;
         a.download = filename;
         a.style.display = 'none';
-
-        console.log('🎵 Clicking download link...');
         document.body.appendChild(a);
         a.click();
         document.body.removeChild(a);
         URL.revokeObjectURL(url);
-
-        console.log('🎵 Download initiated successfully');
 
       } catch (downloadErr) {
         console.error('🎵 Download method 1 failed:', downloadErr);
 
         // Method 2: Alternative download approach
         try {
-          console.log('🎵 Method 2: Alternative download');
           const url = URL.createObjectURL(blob);
           window.open(url, '_blank');
           setTimeout(() => URL.revokeObjectURL(url), 1000);
-          console.log('🎵 Alternative download attempted');
         } catch (altErr) {
           console.error('🎵 Alternative download also failed:', altErr);
           throw new Error('Download failed completely');
         }
       }
-
-      console.log('Audio downloaded successfully:', filename);
     } catch (err) {
       console.error('Error downloading audio:', err);
       setError('Failed to download audio. Please try again.');
@@ -1281,13 +1177,6 @@ export default function SpeedPitchAdjuster() {
 
   // Convert AudioBuffer to WAV format
   const audioBufferToWav = (buffer: AudioBuffer): ArrayBuffer => {
-    console.log('🎵 === WAV CONVERSION DEBUG ===');
-    console.log('🎵 Input buffer:', {
-      exists: !!buffer,
-      length: buffer?.length,
-      channels: buffer?.numberOfChannels,
-      sampleRate: buffer?.sampleRate
-    });
 
     if (!buffer || buffer.length === 0) {
       console.error('❌ Invalid or empty buffer passed to audioBufferToWav');
@@ -1311,8 +1200,7 @@ export default function SpeedPitchAdjuster() {
       view.setUint16(32, 2, true); // Block align
       view.setUint16(34, 16, true); // Bits per sample
       writeString(36, 'data');
-      view.setUint32(40, 0, true); // No data
-      console.log('🎵 Returning empty WAV buffer (44 bytes)');
+      view.setUint32(40, 0, true);
       return emptyBuffer;
     }
 
@@ -1324,13 +1212,6 @@ export default function SpeedPitchAdjuster() {
     const byteRate = sampleRate * blockAlign;
     const dataSize = length * blockAlign;
     const bufferSize = 44 + dataSize;
-
-    console.log('Calculated sizes:', {
-      dataSize,
-      bufferSize,
-      blockAlign,
-      byteRate
-    });
 
     const arrayBuffer = new ArrayBuffer(bufferSize);
     const view = new DataView(arrayBuffer);
@@ -1354,9 +1235,7 @@ export default function SpeedPitchAdjuster() {
     view.setUint16(32, blockAlign, true); // Block align
     view.setUint16(34, 16, true); // Bits per sample
     writeString(36, 'data');
-    view.setUint32(40, dataSize, true); // Data size
-
-    console.log('WAV header written, starting data conversion...');
+    view.setUint32(40, dataSize, true);
 
     // Convert float samples to 16-bit PCM
     let offset = 44;
@@ -1372,12 +1251,6 @@ export default function SpeedPitchAdjuster() {
         samplesWritten++;
       }
     }
-
-    console.log('Data conversion complete:', {
-      samplesWritten,
-      finalOffset: offset,
-      expectedOffset: 44 + dataSize
-    });
 
     return arrayBuffer;
   };
@@ -2014,7 +1887,6 @@ export default function SpeedPitchAdjuster() {
         <div className="mb-6">
           <Button
             onClick={() => {
-              console.log('🎵 DOWNLOAD BUTTON CLICKED');
               downloadProcessed();
             }}
             disabled={isProcessing}
@@ -2027,7 +1899,6 @@ export default function SpeedPitchAdjuster() {
           {originalAudioBuffer && (
             <Button
               onClick={async () => {
-                console.log('🎵 TEST: Downloading original audio...');
                 setIsProcessing(true);
                 try {
                   const wavBuffer = audioBufferToWav(originalAudioBuffer);
@@ -2040,7 +1911,6 @@ export default function SpeedPitchAdjuster() {
                   a.click();
                   document.body.removeChild(a);
                   URL.revokeObjectURL(url);
-                  console.log('🎵 TEST: Original audio download completed');
                 } catch (err) {
                   console.error('🎵 TEST: Original audio download failed:', err);
                   setError('Test download failed');

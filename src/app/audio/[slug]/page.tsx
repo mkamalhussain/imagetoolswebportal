@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import AudioModuleRenderer from "@/components/AudioModuleRenderer";
 import { audioModules } from "@/data/audioModules";
 import { getToolContent } from "@/data/toolContent";
@@ -84,7 +85,7 @@ export default async function AudioToolPage({ params }: PageProps) {
   const module = audioModules.find(m => m.slug === slug);
 
   if (!module) {
-    return <AudioModuleRenderer slug={slug} />;
+    notFound();
   }
 
   // Schema markup for SoftwareApplication

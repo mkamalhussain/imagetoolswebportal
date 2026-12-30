@@ -17,6 +17,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://freetoolbox.app/kinnect',
   },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 const features = [

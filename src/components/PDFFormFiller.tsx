@@ -69,18 +69,14 @@ export default function PDFFormFiller() {
               readOnly: annotation.readOnly || false
             };
 
-            console.log(`Detected field: ${field.name}, type: ${field.type}, value: ${field.value}`);
-
             // Extract options for choice/dropdown fields
             if (annotation.fieldType === 'choice' || annotation.fieldType === 'select' || annotation.fieldType === 'Ch') {
               const options = annotation.options || [];
-              console.log(`Choice field ${field.name} options:`, options);
               if (options.length > 0) {
                 field.options = options.map((opt: any) => {
                   // PDF.js options can be strings or objects with display/value
                   const optionValue = typeof opt === 'string' ? opt :
                                      opt.displayValue || opt.value || opt;
-                  console.log(`  Option: ${optionValue}`);
                   return optionValue;
                 });
               }
@@ -139,16 +135,11 @@ export default function PDFFormFiller() {
       // Get the form
       const form = pdfDoc.getForm();
       const allFormFields = form.getFields();
-      console.log('PDF-lib form fields:', allFormFields.map(f => ({
-        name: f.getName(),
-        type: f.constructor.name
-      })));
 
       // Fill form fields with user values
       formFields.forEach(field => {
         try {
           const fieldValue = fieldValues[field.id] || field.value || '';
-          console.log(`Attempting to fill field: ${field.name}, type: ${field.type}, value: ${fieldValue}`);
 
           // Try to find the form field by name
           let pdfField;
@@ -158,12 +149,10 @@ export default function PDFFormFiller() {
             console.warn(`Could not get field by name ${field.name}:`, getFieldError);
             // Try alternative approaches
             const allFields = form.getFields();
-            console.log('Available form fields:', allFields.map(f => f.getName()));
             pdfField = allFields.find(f => f.getName() === field.name);
           }
 
           if (pdfField) {
-            console.log(`Found PDF field: ${pdfField.getName()}, type: ${pdfField.constructor.name}`);
 
             // Set the field value based on PDF.js field type and pdf-lib field class
             const pdfFieldType = pdfField.constructor.name;
@@ -172,7 +161,6 @@ export default function PDFFormFiller() {
               // Text field
               try {
                 (pdfField as any).setText(fieldValue);
-                console.log(`Set text field ${field.name} to: ${fieldValue}`);
               } catch (textError) {
                 console.warn(`Failed to set text for ${field.name}:`, textError);
               }
@@ -181,10 +169,8 @@ export default function PDFFormFiller() {
               try {
                 if (fieldValue === 'On' || fieldValue === 'true') {
                   (pdfField as any).check();
-                  console.log(`Checked checkbox field ${field.name}`);
                 } else {
                   (pdfField as any).uncheck();
-                  console.log(`Unchecked checkbox field ${field.name}`);
                 }
               } catch (checkboxError) {
                 console.warn(`Failed to set checkbox for ${field.name}:`, checkboxError);
@@ -194,7 +180,6 @@ export default function PDFFormFiller() {
               try {
                 if ((pdfField as any).select && fieldValue) {
                   (pdfField as any).select(fieldValue);
-                  console.log(`Selected value ${fieldValue} for choice field ${field.name}`);
                 } else {
                   console.warn(`Dropdown field ${field.name} has no select method or empty value`);
                 }
@@ -203,7 +188,6 @@ export default function PDFFormFiller() {
                 // Try fallback to setText
                 try {
                   (pdfField as any).setText(fieldValue);
-                  console.log(`Fallback: Set text ${fieldValue} for choice field ${field.name}`);
                 } catch (fallbackError) {
                   console.warn(`Fallback also failed for ${field.name}:`, fallbackError);
                 }
@@ -212,7 +196,6 @@ export default function PDFFormFiller() {
               // Fallback for other field types
               try {
                 (pdfField as any).setText(fieldValue);
-                console.log(`Set fallback text for field ${field.name}: ${fieldValue}`);
               } catch (fallbackError) {
                 console.warn(`Failed fallback for ${field.name}:`, fallbackError);
               }

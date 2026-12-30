@@ -123,5 +123,5 @@ export default function ClientModuleRenderer({ slug }: Props) {
   if (slug === "panorama-stitcher") {
     return <PanoramaStitcher />;
   }
-  return <p className="text-gray-700">This module is coming soon.</p>;
+  return null;
 }

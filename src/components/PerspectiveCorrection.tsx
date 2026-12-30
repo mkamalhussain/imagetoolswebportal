@@ -33,11 +33,9 @@ export default function PerspectiveCorrection() {
       const ctx = canvas.getContext("2d");
 
       if (ctx) {
-        console.log('Drawing image to canvas in useEffect:', originalImage.width, 'x', originalImage.height);
         canvas.width = originalImage.width;
         canvas.height = originalImage.height;
         ctx.drawImage(originalImage, 0, 0);
-        console.log('Canvas after drawing in useEffect:', canvas.width, 'x', canvas.height);
 
         // Adjust corners based on actual canvas size
         const margin = 50;
@@ -47,7 +45,6 @@ export default function PerspectiveCorrection() {
           { x: originalImage.width - margin, y: originalImage.height - margin },
           { x: margin, y: originalImage.height - margin }
         ];
-        console.log('Adjusting corners in useEffect:', newCorners);
         setCorners(newCorners);
       } else {
         console.error('Could not get canvas context in useEffect');
@@ -80,7 +77,6 @@ export default function PerspectiveCorrection() {
         { x: img.width - margin, y: img.height - margin },
         { x: margin, y: img.height - margin }
       ];
-      console.log('Setting initial corners:', newCorners);
       setCorners(newCorners);
 
     } catch (err) {
@@ -226,9 +222,6 @@ export default function PerspectiveCorrection() {
     const mouseX = e.clientX - rect.left;
     const mouseY = e.clientY - rect.top;
 
-    console.log('Mouse down at display coords:', mouseX, mouseY);
-    console.log('Canvas scaling:', scaleX, scaleY);
-
     // Check if clicking on a corner point (corners are positioned in display coordinates)
     const clickRadius = 60; // Large radius for easy corner clicking
     for (let i = 0; i < corners.length; i++) {
@@ -236,9 +229,7 @@ export default function PerspectiveCorrection() {
       const cornerDisplayX = corner.x * scaleX;
       const cornerDisplayY = corner.y * scaleY;
       const distance = Math.sqrt((mouseX - cornerDisplayX) ** 2 + (mouseY - cornerDisplayY) ** 2);
-      console.log(`Corner ${i} display pos:`, cornerDisplayX, cornerDisplayY, 'mouse:', mouseX, mouseY, 'distance:', distance);
       if (distance <= clickRadius) {
-        console.log('Clicked corner:', i);
         setDraggingPoint(i);
         break;
       }
@@ -247,8 +238,6 @@ export default function PerspectiveCorrection() {
 
   const handleMouseMove = useCallback((e: React.MouseEvent<HTMLCanvasElement>) => {
     if (draggingPoint === null) return;
-
-    console.log('Mouse move while dragging corner:', draggingPoint);
 
     const canvas = canvasRef.current;
     if (!canvas) return;
@@ -266,8 +255,6 @@ export default function PerspectiveCorrection() {
     // Convert back to canvas pixel coordinates for storage
     const x = Math.max(0, Math.min(canvas.width, mouseX / scaleX));
     const y = Math.max(0, Math.min(canvas.height, mouseY / scaleY));
-
-    console.log('Moving corner to canvas coords:', x, y);
 
     setCorners(prev => prev.map((corner, index) =>
       index === draggingPoint ? { x, y } : corner

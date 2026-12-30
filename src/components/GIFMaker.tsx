@@ -94,7 +94,6 @@ export default function GIFMaker() {
         ffmpegRef.current = ffmpeg;
 
         ffmpeg.on('log', ({ message }) => {
-          console.log('FFmpeg:', message);
         });
 
         const baseURL = 'https://unpkg.com/@ffmpeg/core@0.12.6/dist/umd';
@@ -102,8 +101,6 @@ export default function GIFMaker() {
           coreURL: await toBlobURL(`${baseURL}/ffmpeg-core.js`, 'text/javascript'),
           wasmURL: await toBlobURL(`${baseURL}/ffmpeg-core.wasm`, 'application/wasm'),
         });
-
-        console.log('FFmpeg loaded successfully');
       } catch (err) {
         console.error('Failed to load FFmpeg:', err);
         setError('Failed to load video processing engine. Please refresh the page and try again.');

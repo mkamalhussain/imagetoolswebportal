@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import { PDFModuleRenderer } from "../PDFPageClient";
 import { pdfModules } from "@/data/pdfModules";
 import { getToolContent } from "@/data/toolContent";
@@ -85,7 +86,7 @@ export default async function PDFToolPage({ params }: PageProps) {
   const module = pdfModules.find(m => m.slug === slug);
 
   if (!module) {
-    return <PDFModuleRenderer slug={slug} />;
+    notFound();
   }
 
   // Schema markup for SoftwareApplication

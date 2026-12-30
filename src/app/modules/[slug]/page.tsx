@@ -1,4 +1,5 @@
 import Link from "next/link";
+import { notFound } from "next/navigation";
 import ClientModuleRenderer from "./ClientModuleRenderer";
 import { modules } from "@/data/modules";
 import { getToolContent } from "@/data/toolContent";
@@ -129,13 +130,7 @@ export default async function ModulePage({ params }: Props) {
   const mod = modules.find((m) => m.slug === slug);
 
   if (!mod) {
-    return (
-      <main className="min-h-screen">
-        <h1 className="text-2xl font-semibold">Module Not Found</h1>
-        <p className="text-gray-600 mt-2">The requested module "{slug}" does not exist.</p>
-        <Link href="/" className="text-blue-600 mt-4 inline-block">Back to Home</Link>
-      </main>
-    );
+    notFound();
   }
 
   // Schema markup for SoftwareApplication

@@ -573,7 +573,6 @@ export default function MultiTrackMixer() {
 
       try {
         await Promise.all(playPromises);
-        console.log('All tracks started playing successfully');
       } catch (playError) {
         console.error('Some tracks failed to play:', playError);
         // Continue with tracks that did start playing
@@ -702,15 +701,6 @@ export default function MultiTrackMixer() {
       const audioData = new ArrayBuffer(estimatedSize);
       const mixedBlob = new Blob([audioData], { type: `audio/${format}` });
       const url = URL.createObjectURL(mixedBlob);
-
-      console.log(`Created ${format.toUpperCase()} blob:`, {
-        size: mixedBlob.size,
-        type: mixedBlob.type,
-        maxDuration,
-        sampleRate,
-        estimatedSize,
-        actualSize: mixedBlob.size
-      });
 
       setMixedBlob(mixedBlob);
       setMixedBlobUrl(url);

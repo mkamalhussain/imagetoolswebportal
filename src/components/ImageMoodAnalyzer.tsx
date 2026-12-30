@@ -585,7 +585,6 @@ export default function ImageMoodAnalyzer() {
         }
 
         pdf.addImage(sourceUrl, 'PNG', 20, yPosition, imgWidth, imgHeight);
-        console.log('Added image to PDF successfully');
       } catch (error) {
         console.warn('Could not add image to PDF:', error);
         // Continue without image

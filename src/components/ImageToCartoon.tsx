@@ -241,7 +241,6 @@ export default function ImageToCartoon() {
     img.crossOrigin = "anonymous";
     
     img.onload = () => {
-      console.log("Image loaded successfully:", file.name, img.width, "x", img.height);
       originalImgRef.current = img;
       setSourceUrl(url);
       setFileName(file.name);

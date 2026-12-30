@@ -39,22 +39,14 @@ export default function PDFPassword() {
 
   // Handle file selection
   const handleFileSelect = useCallback((file: File) => {
-    console.log(`File selected: ${file.name}, type: ${file.type}, activeTab: ${activeTab}, activeTab ref:`, activeTab);
 
     if (activeTab === 'encrypt') {
-      console.log('Validating for encrypt tab (PDF required)');
       // Encrypt tab: must be PDF
       if (file.type !== 'application/pdf') {
-        console.log(`File type ${file.type} is not PDF, rejecting`);
         setError("Please select a PDF file");
         return;
       }
-      console.log('PDF file accepted for encryption');
     } else {
-      console.log('Validating for decrypt tab - accepting any file for decryption');
-      // Decrypt tab: accept any file since encrypted files can have various MIME types
-      // The decryption function will handle validation of the file format
-      console.log('File accepted for decryption');
     }
 
     setSelectedFile(file);
@@ -298,7 +290,6 @@ export default function PDFPassword() {
           <div className="bg-gray-100 dark:bg-gray-800 p-1 rounded-lg">
             <button
               onClick={() => {
-                console.log('Switching to encrypt tab');
                 setActiveTab('encrypt');
               }}
               className={`px-6 py-2 rounded-md font-medium transition-colors ${
@@ -311,7 +302,6 @@ export default function PDFPassword() {
             </button>
             <button
               onClick={() => {
-                console.log('Switching to decrypt tab');
                 setActiveTab('decrypt');
               }}
               className={`px-6 py-2 rounded-md font-medium transition-colors ${
@@ -437,7 +427,6 @@ export default function PDFPassword() {
             accept=".pdf,application/pdf"
             onChange={(e) => {
               const file = e.target.files?.[0];
-              console.log('Encrypt file input changed:', file?.name);
               if (file) handleFileSelect(file);
               setDecryptedBlob(null);
             }}
@@ -478,7 +467,6 @@ export default function PDFPassword() {
             accept=".encrypted,*/*"
             onChange={(e) => {
               const file = e.target.files?.[0];
-              console.log('Decrypt file input changed:', file?.name);
               if (file) handleFileSelect(file);
               setEncryptedBlob(null);
             }}

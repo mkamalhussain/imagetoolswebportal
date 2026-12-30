@@ -51,7 +51,6 @@ export default function AudioStripper() {
       try {
         const ffmpegInstance = new FFmpeg();
         ffmpegInstance.on('log', ({ message }) => {
-          console.log('AudioStripper FFmpeg:', message);
         });
         ffmpegInstance.on('progress', ({ progress }) => {
           setProgress(Math.round(progress * 100));
@@ -88,7 +87,6 @@ export default function AudioStripper() {
     // Force re-render by using setTimeout
     setTimeout(() => {
       setSelectedFile(file);
-      console.log('🎵 Selected new file:', file.name);
     }, 0);
   };
 
@@ -100,11 +98,9 @@ export default function AudioStripper() {
     setProgress(0);
 
     try {
-      console.log('🎵 Starting audio extraction...');
 
       // Write video file to FFmpeg FS
       await ffmpeg.writeFile('input.mp4', await fetchFile(selectedFile));
-      console.log('🎵 Video file written to FFmpeg FS');
 
       // Build FFmpeg command based on settings
       const command = [
@@ -139,8 +135,6 @@ export default function AudioStripper() {
         `output.${audioSettings.format}`
       );
 
-      console.log('🎵 FFmpeg command:', command.join(' '));
-
       // Execute FFmpeg command
       await ffmpeg.exec(command);
 
@@ -149,8 +143,6 @@ export default function AudioStripper() {
       const audioBlob = new Blob([audioData as BlobPart], {
         type: `audio/${audioSettings.format === 'aac' ? 'mp4' : audioSettings.format}`
       });
-
-      console.log('🎵 Audio extracted, blob size:', audioBlob.size);
 
       if (audioBlob.size < 1000) {
         throw new Error('Extracted audio file is too small - extraction may have failed');

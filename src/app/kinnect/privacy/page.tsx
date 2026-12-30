@@ -17,6 +17,10 @@ export const metadata: Metadata = {
   alternates: {
     canonical: 'https://freetoolbox.app/kinnect/privacy',
   },
+  robots: {
+    index: false,
+    follow: true,
+  },
 };
 
 const updated = '12 November 2026';
