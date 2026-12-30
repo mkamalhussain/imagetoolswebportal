@@ -2704,7 +2704,7 @@ export default function ToolGuideClient({ toolSlug }: ToolGuideClientProps) {
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-4 justify-center">
           <Link
-            href={`/${tool.slug.includes('video') ? 'video' : tool.slug.includes('audio') ? 'audio' : tool.slug.includes('pdf') ? 'pdf' : 'modules'}/${tool.slug}`}
+            href={getToolPath(tool.slug) ?? "/"}
             className="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 transition-colors"
           >
             Try {tool.title} Now
