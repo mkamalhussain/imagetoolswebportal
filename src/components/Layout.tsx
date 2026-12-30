@@ -440,8 +440,9 @@ export default function Layout({ children }: LayoutProps) {
           </div>
           <div className="border-t border-gray-200 dark:border-gray-800 pt-8">
             <div className="flex flex-col md:flex-row justify-between items-center text-sm text-gray-500 dark:text-gray-400">
-              <div className="mb-4 md:mb-0">
-                &copy; {new Date().getFullYear()} FreeToolBox.app. All rights reserved.
+              <div className="mb-4 md:mb-0 text-center md:text-left">
+                <div>&copy; {new Date().getFullYear()} FreeToolBox.app. All rights reserved.</div>
+                <div className="mt-1">FreeToolBox.app is a product of TechKreate.</div>
               </div>
               <div className="flex items-center space-x-6">
                 <span className="text-xs">GDPR Compliant</span>
