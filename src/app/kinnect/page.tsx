@@ -1,11 +1,13 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import Link from 'next/link';
 
 export const metadata: Metadata = {
   title: 'Kinnect AI',
   description:
-    'Kinnect AI is the AI co-pilot for family life: a private family chat that turns the things you say into tasks, events and reminders, always as a suggestion you approve.',
+    'Kinnect AI is the AI co-pilot for family life: a private family chat that turns what you say into tasks, events and reminders you approve.',
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: 'Kinnect AI - The AI co-pilot for family life',
     description:
       'A private family chat that turns the things you say into tasks, events and reminders, always as a suggestion you approve.',

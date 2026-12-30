@@ -1,8 +1,9 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: 'About FreeToolBox',
-  description: 'Learn about Free Tools - our mission to democratize access to professional digital tools. Discover our commitment to privacy, innovation, and empowering creators worldwide.',
+  description: 'Learn about FreeToolBox and our mission to make professional digital tools free and accessible for everyone. Privacy-first, browser-based tools for creators.',
   keywords: [
     'about free tools',
     'online tools company',
@@ -12,8 +13,9 @@ export const metadata: Metadata = {
     'free online tools about'
   ],
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: 'About Us - Free Tools for Creative Work',
-    description: 'Learn about Free Tools - our mission to democratize access to professional digital tools. Discover our commitment to privacy, innovation, and empowering creators worldwide.',
+    description: 'Learn about FreeToolBox and our mission to make professional digital tools free and accessible for everyone.',
     type: 'website',
     url: 'https://freetoolbox.app/about',
   },

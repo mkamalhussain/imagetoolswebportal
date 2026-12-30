@@ -4,6 +4,7 @@ import { modules } from "@/data/modules";
 import { getToolContent } from "@/data/toolContent";
 import ToolContent from "@/components/ToolContent";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 type Props = { params: Promise<{ slug: string }> };
 
@@ -20,7 +21,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
   // Unique meta descriptions for each tool
   const toolDescriptions: Record<string, string> = {
-    'animated-gif-maker': "Convert videos to animated GIFs with custom timing, quality settings, and visual effects. Perfect for social media, tutorials, and creative content. No signup required.",
+    'animated-gif-maker': "Convert videos to animated GIFs with custom timing, quality settings, and visual effects. Perfect for social media, tutorials, and creative content.",
     'custom-card-maker': "Design professional cards, badges, and certificates with customizable text, colors, and layouts. Perfect for events, awards, and branding materials.",
     'favicon-maker': "Generate professional favicons from images in multiple sizes and formats. Create website icons that work perfectly across all devices and browsers.",
     'image-ascii-art-converter': "Transform images into ASCII art text representations. Create retro-style art, terminal displays, and unique visual effects from your photos.",
@@ -38,7 +39,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     'color-palette-extractor': "Extract dominant colors from images and generate beautiful color palettes. Perfect for design projects, branding, and color inspiration.",
     'image-upscaler': "Enhance image resolution using AI upscaling technology. Increase image size by 2x-4x while maintaining quality and sharpness.",
     'watermark-remover': "Remove unwanted watermarks, logos, and text from images using advanced AI technology. Restore clean, original-looking photos.",
-    'personality-analyzer': "Analyze personality traits through handwriting analysis using AI. Discover insights about character, behavior, and psychological tendencies from writing samples.",
+    'personality-analyzer': "Analyze personality traits through handwriting analysis using AI. Discover insights about character, behavior, and psychological tendencies.",
     'qr-code-tool': "Generate custom QR codes for URLs, text, and data, or scan existing QR codes from images. Create and read QR codes with full customization options.",
     'image-mood-analyzer': "Analyze the emotional tone and mood conveyed by images using AI. Understand how colors, composition, and lighting affect emotional responses.",
     'color-blindness-simulator': "See how images appear to people with color vision deficiencies. Test accessibility and design for colorblind users across different vision types.",
@@ -102,6 +103,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "web tool"
     ],
     openGraph: {
+      images: [DEFAULT_OG_IMAGE],
       title: `${module.title} - Free Online Image Tool`,
       description,
       type: 'website',

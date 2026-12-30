@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: 'Terms of Service',
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     'legal terms'
   ],
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: 'Terms of Service - Usage Guidelines',
     description: 'Read our terms of service and usage guidelines. Learn about acceptable use, user responsibilities, and service limitations for Free Tools.',
     type: 'website',

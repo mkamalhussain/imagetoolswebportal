@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import ContactPageClient from './ContactPageClient';
 
 export const metadata: Metadata = {
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     'tool support'
   ],
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: 'Contact Us - Get in Touch with FreeToolBox.app',
     description: 'Have questions, feedback, or feature requests? Contact the FreeToolBox.app team. We\'re here to help you get the most out of our online tools.',
     type: 'website',

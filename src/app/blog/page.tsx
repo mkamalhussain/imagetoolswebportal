@@ -1,11 +1,12 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { blogPosts, formatPostDate } from "@/data/blogPosts";
 
 export const metadata: Metadata = {
-  title: "Blog – Practical Guides for Images, Video, Audio & PDFs",
+  title: "Blog – Guides for Images, Video, Audio & PDFs",
   description:
-    "Step-by-step guides and tips from the FreeToolBox team: compress PDFs without losing quality, resize images for social media, convert formats, and get more out of every free online tool.",
+    "Step-by-step guides from the FreeToolBox team: compress PDFs, resize images for social media, convert formats, and get more out of every free tool.",
   keywords: [
     "free online tools blog",
     "how to compress pdf",
@@ -14,6 +15,7 @@ export const metadata: Metadata = {
     "pdf tips",
   ],
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "FreeToolBox Blog – Practical Guides for Images, Video, Audio & PDFs",
     description:
       "Step-by-step guides and tips: compress PDFs, resize images for social media, convert formats, and more.",

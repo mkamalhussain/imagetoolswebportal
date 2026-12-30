@@ -4,6 +4,7 @@ import { audioModules } from "@/data/audioModules";
 import { getToolContent } from "@/data/toolContent";
 import ToolContent from "@/components/ToolContent";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -61,6 +62,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       "audio editor"
     ],
     openGraph: {
+      images: [DEFAULT_OG_IMAGE],
       title: `${module.title} - Free Online Audio Tool`,
       description,
       type: 'website',

@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import AudioPageClient from "./AudioPageClient";
 
 export const metadata: Metadata = {
   title: "Audio Tools",
   description:
-    "Professional audio tools for processing, editing, and enhancing audio files. Noise removal, speed/pitch adjustment, multi-track mixing, format conversion, and more. Free online audio tools with no signup required.",
+    "Free online audio tools: remove noise, adjust speed and pitch, mix tracks, generate waveforms, edit ID3 tags and transcribe voice memos. No signup required.",
   keywords: [
     "audio tools online",
     "audio processing free",
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
     "voice transcriber",
   ],
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Audio Tools - Free Online Audio Processing & Editing",
     description:
       "Professional audio tools for processing, editing, and enhancing audio files. Noise removal, speed adjustment, format conversion, and more.",

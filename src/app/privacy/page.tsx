@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 export const metadata: Metadata = {
   title: 'Privacy Policy',
@@ -13,6 +14,7 @@ export const metadata: Metadata = {
     'security policy'
   ],
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: 'Privacy Policy - How We Protect Your Data',
     description: 'Learn about our privacy practices, data collection policies, and how we protect your information. Free Tools is committed to transparency and GDPR compliance.',
     type: 'website',

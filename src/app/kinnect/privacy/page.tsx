@@ -1,4 +1,5 @@
 import type { Metadata } from 'next';
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import Link from 'next/link';
 
 export const metadata: Metadata = {
@@ -6,6 +7,7 @@ export const metadata: Metadata = {
   description:
     'How the Kinnect AI Android app collects, uses, stores and deletes family messages, voice notes, tasks, location and Google account data.',
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: 'Kinnect AI Privacy Policy',
     description:
       'How the Kinnect AI Android app collects, uses, stores and deletes family messages, voice notes, tasks, location and Google account data.',

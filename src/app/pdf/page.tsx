@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import PDFPageClient from "./PDFPageClient";
 
 export const metadata: Metadata = {
   title: "PDF Tools",
   description:
-    "Professional PDF tools for processing, editing, and manipulating PDF files. Compression, merging, splitting, encryption, form filling, and more. Free online PDF tools with no signup required.",
+    "Free online PDF tools: compress, merge, split, encrypt, fill forms, convert text to PDF and extract text. No signup required.",
   keywords: [
     "PDF tools",
     "PDF compressor",
@@ -16,6 +17,7 @@ export const metadata: Metadata = {
     "PDF text extractor",
   ],
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "PDF Tools - Free Online PDF Processing & Editing",
     description:
       "Professional PDF tools for processing, editing, and manipulating PDF files. Compression, merging, splitting, and more.",

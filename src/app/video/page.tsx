@@ -1,10 +1,11 @@
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import VideoPageClient from "./VideoPageClient";
 
 export const metadata: Metadata = {
   title: "Video Tools",
   description:
-    "Professional video tools for processing, editing, and enhancing video files. Trimming, format conversion, GIF creation, subtitle burning, speed adjustment, and more. Free online video tools with no signup required.",
+    "Free online video tools: trim clips, join videos, make GIFs, change playback speed, burn subtitles, grab frames and extract audio. No signup required.",
   keywords: [
     "video tools online",
     "video processing free",
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
     "audio stripper",
   ],
   openGraph: {
+    images: [DEFAULT_OG_IMAGE],
     title: "Video Tools - Free Online Video Processing & Editing",
     description:
       "Professional video tools for processing, editing, and enhancing video files. Trimming, GIF creation, subtitles, and more.",

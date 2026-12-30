@@ -4,7 +4,7 @@ import HowToClient from "./HowToClient";
 export const metadata: Metadata = {
   title: "How To Guides",
   description:
-    "Complete step-by-step guides and tutorials for using our free online tools. Learn how to edit images, process audio, edit videos, and manipulate PDFs with detailed instructions and visual examples.",
+    "Step-by-step guides for every FreeToolBox tool: learn how to edit images, process audio, edit videos and work with PDFs with clear instructions.",
   keywords: [
     "how to guides",
     "tutorials online",

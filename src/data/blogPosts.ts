@@ -34,7 +34,7 @@ export const blogPosts: BlogPost[] = [
     slug: "how-to-compress-pdf-without-losing-quality",
     title: "How to Compress a PDF Without Losing Quality",
     description:
-      "A scanned contract that won't fit through email, an upload portal that rejects your 8MB file — here's how to shrink PDFs by 50-90% without ruining them, and which compression level to pick for each situation.",
+      "A scanned contract that won't fit in email? Here's how to shrink PDFs by 50–90% without ruining them — and which compression level to pick for each situation.",
     date: "2026-10-14",
     category: "PDF",
     readTime: "8 min read",
@@ -160,9 +160,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "social-media-image-sizes-2026",
-    title: "Social Media Image Sizes in 2026: The Complete Cheat Sheet",
+    title: "Social Media Image Sizes in 2026: Cheat Sheet",
     description:
-      "Exact image dimensions for Instagram, Facebook, X, LinkedIn, YouTube, Pinterest, and TikTok — plus how to resize any photo correctly in 30 seconds so nothing gets cropped or blurred.",
+      "Exact image dimensions for Instagram, Facebook, X, LinkedIn, YouTube, Pinterest and TikTok — plus how to resize any photo correctly in 30 seconds.",
     date: "2026-10-14",
     category: "Social Media",
     readTime: "9 min read",
@@ -275,9 +275,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-remove-background-from-photo",
-    title: "How to Remove a Background from a Photo (Free, No Photoshop)",
+    title: "How to Remove a Photo Background for Free",
     description:
-      "A clean white product shot, a transparent PNG logo, a portrait with a tidier backdrop — here's how to cut out any subject in your browser in about a minute. No Photoshop, no signup, and your photos never leave your device.",
+      "A clean product shot, a transparent PNG logo, a tidier portrait — here's how to cut out any subject in your browser in about a minute.",
     date: "2026-12-30",
     category: "Image Editing",
     readTime: "7 min read",
@@ -383,9 +383,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-extract-audio-from-video",
-    title: "How to Extract Audio from a Video (MP3, WAV, or FLAC)",
+    title: "How to Extract Audio from Video (MP3 or WAV)",
     description:
-      "A phone recording of an interview, a lecture video, a concert clip — here's how to pull the audio out of any video and save it as MP3, AAC, WAV, or FLAC in a couple of minutes. Free, no signup, and your video never leaves your device.",
+      "Here's how to pull the audio out of any video and save it as MP3, AAC, WAV or FLAC in a couple of minutes — free, no signup, nothing uploaded.",
     date: "2026-12-30",
     category: "Video & Audio",
     readTime: "7 min read",
@@ -502,9 +502,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-convert-video-to-gif",
-    title: "How to Convert a Video to GIF (Settings That Keep It Sharp and Small)",
+    title: "How to Convert a Video to GIF (Sharp & Small)",
     description:
-      "Short looping clips still win for reactions, product demos, and quick how-tos. Here's how to turn any video into an animated GIF with the right frame rate, quality, and aspect ratio — plus how to keep the file size reasonable.",
+      "Turn any video into an animated GIF with the right frame rate, quality and aspect ratio — plus how to keep the file size small.",
     date: "2026-12-30",
     category: "Video & Audio",
     readTime: "8 min read",
@@ -613,9 +613,9 @@ export const blogPosts: BlogPost[] = [
   },
   {
     slug: "how-to-merge-pdf-files",
-    title: "How to Merge PDF Files into One Document (Free, No Watermark)",
+    title: "How to Merge PDF Files (Free, No Watermark)",
     description:
-      "Applying for a job, filing taxes, submitting a report? Here's how to combine up to 20 PDFs into a single, correctly ordered file right in your browser — no watermark, no signup, and nothing uploaded to a server.",
+      "Here's how to combine up to 20 PDFs into a single, correctly ordered file right in your browser — no watermark, no signup, nothing uploaded.",
     date: "2026-12-30",
     category: "PDF",
     readTime: "6 min read",

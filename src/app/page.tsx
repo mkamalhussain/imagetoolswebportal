@@ -2,9 +2,9 @@ import type { Metadata } from "next";
 import HomeClient from "./HomeClient";
 
 export const metadata: Metadata = {
-  title: "Free Online Tools",
+  title: { absolute: "FreeToolBox – Free Online Tools, No Sign-Up" },
   description:
-    "Access 50+ professional free online tools for image editing, audio processing, video editing, and PDF manipulation. No signup required. Resize images, create memes, edit audio, trim videos, merge PDFs, and more.",
+    "Free online tools for images, video, audio and PDFs — resize, convert, compress and edit in your browser. 50+ tools, no signup required.",
   keywords: [
     "free online tools",
     "image editor online",

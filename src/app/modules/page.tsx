@@ -4,7 +4,7 @@ import ModulesClient from "./ModulesClient";
 export const metadata: Metadata = {
   title: "All Tools",
   description:
-    "Browse our complete collection of 50+ free online tools for image editing, audio processing, video editing, and PDF manipulation. No signup required, privacy-first approach.",
+    "Browse all 50+ free online tools: image editing, audio processing, video editing and PDF manipulation. No signup, no installs — just open a tool and go.",
   keywords: [
     "all online tools",
     "free tools collection",

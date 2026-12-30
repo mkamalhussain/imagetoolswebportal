@@ -4,6 +4,7 @@ import { audioModules } from '@/data/audioModules';
 import { videoModules } from '@/data/videoModules';
 import { pdfModules } from '@/data/pdfModules';
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 interface Props {
   params: Promise<{ tool: string }>;
@@ -24,7 +25,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   }
 
   return {
-    title: `How to Use ${module.title} | Free Tools`,
+    title: `How to Use ${module.title}`,
     description: `Complete step-by-step guide to using ${module.title}. Learn how to process your files with this free online tool.`,
     keywords: [
       `how to use ${module.title.toLowerCase()}`,
@@ -36,6 +37,7 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
       "instructions"
     ],
     openGraph: {
+      images: [DEFAULT_OG_IMAGE],
       title: `How to Use ${module.title} - Complete Guide`,
       description: `Learn how to use ${module.title} with our detailed step-by-step tutorial.`,
       type: 'article',

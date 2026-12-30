@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 import { blogPosts, formatPostDate, type BlogBlock } from "@/data/blogPosts";
 import { getToolPath } from "@/data/toolPaths";
 import { modules } from "@/data/modules";
@@ -33,6 +34,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
     description: post.description,
     keywords: post.keywords,
     openGraph: {
+      images: [DEFAULT_OG_IMAGE],
       title: post.title,
       description: post.description,
       type: "article",

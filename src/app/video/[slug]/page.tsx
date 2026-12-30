@@ -4,6 +4,7 @@ import { videoModules } from "@/data/videoModules";
 import { getToolContent } from "@/data/toolContent";
 import ToolContent from "@/components/ToolContent";
 import type { Metadata } from "next";
+import { DEFAULT_OG_IMAGE } from "@/lib/seo";
 
 interface PageProps {
   params: Promise<{ slug: string }>;
@@ -22,7 +23,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
 
   // Unique meta descriptions for each video tool
   const toolDescriptions: Record<string, string> = {
-    'video-trimmer': "Trim videos with frame-accurate precision using an intuitive timeline scrubber. Cut unwanted sections and extract perfect clips for social media and presentations.",
+    'video-trimmer': "Trim videos with frame-accurate precision using an intuitive timeline scrubber. Cut unwanted sections and extract perfect clips for social media.",
     'clip-joiner': "Merge multiple video clips into seamless sequences with smooth transitions. Combine footage professionally with advanced concatenation tools.",
     'gif-maker': "Convert video segments to high-quality animated GIFs with custom timing and quality controls. Perfect for social media, tutorials, and creative content.",
     'speed-changer': "Adjust video playback speed while maintaining audio pitch for natural results. Create slow-motion effects, time-lapse videos, and speed adjustments.",
@@ -62,6 +63,7 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
       "video editor"
     ],
     openGraph: {
+      images: [DEFAULT_OG_IMAGE],
       title: `${module.title} - Free Online Video Tool`,
       description,
       type: 'website',

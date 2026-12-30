@@ -26,10 +26,10 @@ export default function HomeClient() {
       <div className="absolute bottom-0 left-1/3 w-64 h-64 bg-yellow-300 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob animation-delay-4000 dark:bg-yellow-600"></div>
 
       <h1 className="text-5xl font-extrabold text-gray-900 dark:text-white mb-4 text-center relative z-10">
-        {activeTab === 'image' ? 'Image Tools' : activeTab === 'pdf' ? 'PDF Tools' : activeTab === 'audio' ? 'Audio Tools' : 'Video Tools'}
+        Free Online Tools
       </h1>
       <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 text-center relative z-10">
-        Free Online {activeTab === 'image' ? 'Image' : activeTab === 'pdf' ? 'PDF' : activeTab === 'audio' ? 'Audio' : 'Video'} Tools
+        {activeTab === 'image' ? 'Image' : activeTab === 'pdf' ? 'PDF' : activeTab === 'audio' ? 'Audio' : 'Video'} tools that work right in your browser — free, no signup required
       </p>
 
       {/* Tab Navigation */}
