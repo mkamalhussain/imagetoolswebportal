@@ -1,3 +1,4 @@
+import { notFound } from "next/navigation";
 import ToolGuideClient from './ToolGuideClient';
 import { modules } from '@/data/modules';
 import { audioModules } from '@/data/audioModules';
@@ -59,5 +60,7 @@ export function generateStaticParams() {
 
 export default async function ToolGuidePage({ params }: Props) {
   const { tool } = await params;
+  const exists = [...modules, ...audioModules, ...videoModules, ...pdfModules].some((m) => m.slug === tool);
+  if (!exists) notFound();
   return <ToolGuideClient toolSlug={tool} />;
 }

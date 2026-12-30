@@ -788,9 +788,9 @@ export default function CustomCardMaker() {
       <div className="relative z-10">
         {/* Header */}
         <div className="text-center py-12 px-4">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
             Custom Card Maker
-          </h1>
+          </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
             Create beautiful custom cards with text, images, and customizable styling. Perfect for invitations, announcements, or personal projects.
           </p>

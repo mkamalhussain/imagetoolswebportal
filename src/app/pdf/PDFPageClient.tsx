@@ -61,8 +61,11 @@ export default function PDFPageClient() {
       <h1 className="text-5xl font-extrabold text-gray-900 dark:text-white mb-4 text-center relative z-10">
         PDF Tools
       </h1>
-      <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 text-center relative z-10">
+      <p className="text-xl text-gray-600 dark:text-gray-300 mb-4 text-center relative z-10">
         Free Online PDF Tools
+      </p>
+      <p className="text-gray-600 dark:text-gray-300 mb-10 text-center max-w-2xl relative z-10">
+        Work with PDFs right in your browser: compress large files, merge and split documents, add or remove password protection, fill forms or extract text. Free to use, no signup and no installs — pick a tool below to get started.
       </p>
 
 

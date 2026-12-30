@@ -343,9 +343,9 @@ export default function AnimatedGifMaker() {
       <div className="absolute top-1/2 right-1/4 w-56 h-56 bg-blue-300 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob dark:bg-blue-600" style={{ animationDelay: '2s' }}></div>
       <div className="absolute bottom-0 left-1/3 w-64 h-64 bg-purple-300 rounded-full mix-blend-multiply filter blur-xl opacity-30 animate-blob dark:bg-purple-600" style={{ animationDelay: '4s' }}></div>
 
-      <h1 className="text-5xl font-extrabold text-gray-900 dark:text-white mb-4 text-center relative z-10">
+      <h2 className="text-5xl font-extrabold text-gray-900 dark:text-white mb-4 text-center relative z-10">
         Animated GIF Maker
-      </h1>
+      </h2>
       <p className="text-xl text-gray-600 dark:text-gray-300 mb-10 text-center relative z-10">
         Create stunning animated GIFs from your images in seconds.
       </p>

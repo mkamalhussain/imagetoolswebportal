@@ -243,7 +243,7 @@ export default function FaviconMaker() {
 
       <div className="relative z-10">
         <div className="text-center py-12 px-4">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">Favicon Maker</h1>
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">Favicon Maker</h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
             Create crisp, multi-size PNG favicons from any image. Tweak padding, crop mode, background, and shape.
           </p>

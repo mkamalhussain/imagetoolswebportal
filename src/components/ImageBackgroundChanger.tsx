@@ -230,9 +230,9 @@ export default function ImageBackgroundChanger() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 py-12">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 flex items-center justify-center gap-3">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4 flex items-center justify-center gap-3">
             Background Changer
-          </h1>
+          </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
             Effortlessly remove or replace backgrounds from your images. Use solid colors, gradients, or custom images.
           </p>

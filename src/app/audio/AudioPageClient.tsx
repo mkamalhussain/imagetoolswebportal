@@ -22,8 +22,11 @@ export default function AudioPageClient() {
       <h1 className="text-5xl font-extrabold text-gray-900 dark:text-white mb-4 text-center relative z-10">
         Audio Tools
       </h1>
-      <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 text-center relative z-10">
+      <p className="text-xl text-gray-600 dark:text-gray-300 mb-4 text-center relative z-10">
         Free Online Audio Tools
+      </p>
+      <p className="text-gray-600 dark:text-gray-300 mb-10 text-center max-w-2xl relative z-10">
+        Edit audio right in your browser: trim podcast episodes, remove background noise, change speed and pitch, mix multiple tracks, generate waveforms or transcribe voice memos. Free to use, no signup and no installs — pick a tool below to get started.
       </p>
 
 

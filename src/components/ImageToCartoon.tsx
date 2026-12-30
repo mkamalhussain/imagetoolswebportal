@@ -289,9 +289,9 @@ export default function ImageToCartoon() {
 
       <div className="relative z-10 max-w-7xl mx-auto px-4 py-12">
         <div className="text-center mb-12">
-          <h1 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
+          <h2 className="text-4xl md:text-5xl font-bold text-gray-900 dark:text-white mb-4">
             Pro Cartoon Studio
-          </h1>
+          </h2>
           <p className="text-lg text-gray-600 dark:text-gray-300 max-w-2xl mx-auto">
             Transform photos into high-end comic book art, oil paintings, or charcoal sketches using advanced edge detection.
           </p>

@@ -373,9 +373,9 @@ export default function ImageHistogramViewer() {
   return (
     <div className="max-w-6xl mx-auto p-6 space-y-6">
       <div className="text-center mb-8">
-        <h1 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
+        <h2 className="text-3xl font-bold text-gray-900 dark:text-white mb-2">
           Image Histogram Viewer
-        </h1>
+        </h2>
         <p className="text-gray-600 dark:text-gray-400">
           Analyze the color distribution and brightness levels of your images
         </p>

@@ -22,8 +22,11 @@ export default function VideoPageClient() {
       <h1 className="text-5xl font-extrabold text-gray-900 dark:text-white mb-4 text-center relative z-10">
         Video Tools
       </h1>
-      <p className="text-xl text-gray-600 dark:text-gray-300 mb-6 text-center relative z-10">
+      <p className="text-xl text-gray-600 dark:text-gray-300 mb-4 text-center relative z-10">
         Free Online Video Tools
+      </p>
+      <p className="text-gray-600 dark:text-gray-300 mb-10 text-center max-w-2xl relative z-10">
+        Edit video without installing anything: trim clips, join videos, convert to GIF, change playback speed, burn in subtitles, grab frames or extract the audio track. Free to use, no signup and no installs — pick a tool below to get started.
       </p>
 
 
