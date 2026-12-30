@@ -2,8 +2,11 @@
 
 import React, { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import Button from "@/components/Button";
+import { encodeBmp, encodeGif, encodeTiff, wrapPngAsIco } from "@/lib/imageExport";
 
 type Format = "png" | "jpeg" | "webp" | "avif" | "gif" | "bmp" | "ico" | "tiff" | "pdf";
+
+const ICON_SIZE = 256;
 
 export default function ImageFormatConverter() {
   const [sourceUrl, setSourceUrl] = useState<string | null>(null);
@@ -25,12 +28,20 @@ export default function ImageFormatConverter() {
   const [isGrayscale, setIsGrayscale] = useState(false);
   
   const [resultUrl, setResultUrl] = useState<string>("");
+  const [resultBlob, setResultBlob] = useState<Blob | null>(null);
   const [isProcessing, setIsProcessing] = useState(false);
   const [avifSupported, setAvifSupported] = useState(false);
   const [pdfReady, setPdfReady] = useState(false);
 
   const canvasRef = useRef<HTMLCanvasElement | null>(null);
   const originalImgRef = useRef<HTMLImageElement | null>(null);
+  const previewObjectUrlRef = useRef<string | null>(null);
+
+  useEffect(() => {
+    return () => {
+      if (previewObjectUrlRef.current) URL.revokeObjectURL(previewObjectUrlRef.current);
+    };
+  }, []);
 
   // Check AVIF support and Load jsPDF from CDN
   useEffect(() => {
@@ -62,44 +73,90 @@ export default function ImageFormatConverter() {
     if (!canvas || !img || !sourceUrl) return;
 
     setIsProcessing(true);
-    await new Promise(r => setTimeout(r, 50));
+    try {
+      await new Promise(r => setTimeout(r, 50));
 
-    const ctx = canvas.getContext("2d", { willReadFrequently: true });
-    if (!ctx) return;
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      if (!ctx) return;
 
-    const targetWidth = Math.max(1, Math.round(img.naturalWidth * (scale / 100)));
-    const targetHeight = Math.max(1, Math.round(img.naturalHeight * (scale / 100)));
+      const targetWidth = Math.max(1, Math.round(img.naturalWidth * (scale / 100)));
+      const targetHeight = Math.max(1, Math.round(img.naturalHeight * (scale / 100)));
 
-    canvas.width = targetWidth;
-    canvas.height = targetHeight;
+      canvas.width = targetWidth;
+      canvas.height = targetHeight;
 
-    ctx.clearRect(0, 0, targetWidth, targetHeight);
-    
-    let filters = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
-    if (isGrayscale) filters += " grayscale(100%)";
-    ctx.filter = filters;
-    
-    ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
-    ctx.filter = "none";
+      ctx.clearRect(0, 0, targetWidth, targetHeight);
 
-    if (format === "pdf") {
-      // For PDF, we show a preview as JPEG
-      const dataUrl = canvas.toDataURL("image/jpeg", quality / 100);
-      setResultUrl(dataUrl);
-      setNewSize(Math.round((dataUrl.length - 22) * 3 / 4)); // Estimate
-    } else {
-      const type = `image/${format === "ico" ? "x-icon" : format}`;
-      const q = (format === "png" || format === "gif" || format === "bmp" || format === "tiff") ? undefined : Math.min(1, Math.max(0, quality / 100));
-      
-      const dataUrl = canvas.toDataURL(type, q);
-      setResultUrl(dataUrl);
+      let filters = `brightness(${brightness}%) contrast(${contrast}%) saturate(${saturation}%)`;
+      if (isGrayscale) filters += " grayscale(100%)";
+      ctx.filter = filters;
 
-      const head = dataUrl.indexOf(",") + 1;
-      const size = Math.round((dataUrl.length - head) * 3 / 4);
-      setNewSize(size);
+      ctx.drawImage(img, 0, 0, targetWidth, targetHeight);
+      ctx.filter = "none";
+
+      if (previewObjectUrlRef.current) {
+        URL.revokeObjectURL(previewObjectUrlRef.current);
+        previewObjectUrlRef.current = null;
+      }
+
+      let blob: Blob | null = null;
+      let previewUrl = "";
+
+      if (format === "pdf") {
+        // For PDF, we show a preview as JPEG
+        previewUrl = canvas.toDataURL("image/jpeg", quality / 100);
+        setNewSize(Math.round((previewUrl.length - 22) * 3 / 4)); // Estimate
+      } else if (format === "bmp" || format === "tiff" || format === "gif") {
+        const pixels = {
+          width: targetWidth,
+          height: targetHeight,
+          data: ctx.getImageData(0, 0, targetWidth, targetHeight).data,
+        };
+        const bytes = format === "bmp" ? encodeBmp(pixels) : format === "tiff" ? encodeTiff(pixels) : encodeGif(pixels);
+        const mime = format === "bmp" ? "image/bmp" : format === "tiff" ? "image/tiff" : "image/gif";
+        blob = new Blob([new Uint8Array(bytes)], { type: mime });
+        if (format === "tiff") {
+          // Browsers cannot render TIFF in an <img>, so preview the canvas as PNG
+          previewUrl = canvas.toDataURL("image/png");
+        } else {
+          previewUrl = URL.createObjectURL(blob);
+          previewObjectUrlRef.current = previewUrl;
+        }
+        setNewSize(blob.size);
+      } else if (format === "ico") {
+        const iconCanvas = document.createElement("canvas");
+        iconCanvas.width = ICON_SIZE;
+        iconCanvas.height = ICON_SIZE;
+        const iconCtx = iconCanvas.getContext("2d");
+        if (!iconCtx) return;
+        const fit = Math.min(ICON_SIZE / targetWidth, ICON_SIZE / targetHeight);
+        const drawW = Math.max(1, Math.round(targetWidth * fit));
+        const drawH = Math.max(1, Math.round(targetHeight * fit));
+        iconCtx.drawImage(canvas, Math.round((ICON_SIZE - drawW) / 2), Math.round((ICON_SIZE - drawH) / 2), drawW, drawH);
+        const pngBlob = await new Promise<Blob | null>((resolve) => iconCanvas.toBlob(resolve, "image/png"));
+        if (!pngBlob) return;
+        const pngBytes = new Uint8Array(await pngBlob.arrayBuffer());
+        const bytes = wrapPngAsIco(pngBytes, ICON_SIZE, ICON_SIZE);
+        blob = new Blob([new Uint8Array(bytes)], { type: "image/x-icon" });
+        previewUrl = URL.createObjectURL(blob);
+        previewObjectUrlRef.current = previewUrl;
+        setNewSize(blob.size);
+      } else {
+        const mime = `image/${format}`;
+        const q = format === "png" ? undefined : Math.min(1, Math.max(0, quality / 100));
+        blob = await new Promise<Blob | null>((resolve) => canvas.toBlob(resolve, mime, q));
+        if (blob) {
+          previewUrl = URL.createObjectURL(blob);
+          previewObjectUrlRef.current = previewUrl;
+          setNewSize(blob.size);
+        }
+      }
+
+      setResultBlob(blob);
+      setResultUrl(previewUrl);
+    } finally {
+      setIsProcessing(false);
     }
-    
-    setIsProcessing(false);
   }, [sourceUrl, format, quality, scale, brightness, contrast, saturation, isGrayscale]);
 
   useEffect(() => {
@@ -140,6 +197,7 @@ export default function ImageFormatConverter() {
 
   const download = async () => {
     if (!resultUrl || !canvasRef.current) return;
+    const base = fileName ? fileName.replace(/\.[^.]+$/, "") : "converted";
 
     if (format === "pdf") {
       const { jsPDF } = (window as any).jspdf;
@@ -153,25 +211,39 @@ export default function ImageFormatConverter() {
       });
       
       pdf.addImage(imgData, 'JPEG', 0, 0, canvas.width, canvas.height);
-      pdf.save(`${fileName?.split(".")[0] || "converted"}.pdf`);
-    } else {
-      const a = document.createElement("a");
-      a.href = resultUrl;
-      const ext = format === "jpeg" ? "jpg" : format;
-      const base = fileName ? fileName.replace(/\.[^.]+$/, "") : "converted";
-      a.download = `${base}.${ext}`;
-      a.click();
+      pdf.save(`${base}.pdf`);
+      return;
     }
+
+    let href = resultUrl;
+    let createdUrl = false;
+    if (resultBlob && !resultUrl.startsWith("blob:")) {
+      href = URL.createObjectURL(resultBlob);
+      createdUrl = true;
+    }
+    const a = document.createElement("a");
+    a.href = href;
+    const ext = format === "jpeg" ? "jpg" : format;
+    a.download = `${base}.${ext}`;
+    a.click();
+    if (createdUrl) setTimeout(() => URL.revokeObjectURL(href), 4000);
   };
 
   const clear = () => {
     if (sourceUrl) URL.revokeObjectURL(sourceUrl);
+    if (previewObjectUrlRef.current) {
+      URL.revokeObjectURL(previewObjectUrlRef.current);
+      previewObjectUrlRef.current = null;
+    }
     setSourceUrl(null);
     setFileName(null);
     setResultUrl("");
+    setResultBlob(null);
     setOriginalSize(0);
     setNewSize(0);
   };
+
+  const lossy = format === "jpeg" || format === "webp" || format === "avif" || format === "pdf";
 
   return (
     <div className="min-h-screen bg-gradient-to-br from-emerald-50 via-white to-cyan-50 dark:from-gray-900 dark:via-emerald-950/10 dark:to-cyan-950/10 relative overflow-hidden">
@@ -248,6 +320,21 @@ export default function ImageFormatConverter() {
                         <option value="ico">ICO (Icon)</option>
                         <option value="pdf">PDF (Document)</option>
                       </select>
+                      {format === "ico" && (
+                        <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                          Saved as a square icon (256×256) with transparent padding.
+                        </p>
+                      )}
+                      {format === "tiff" && (
+                        <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                          Uncompressed TIFF is large; the preview above is shown as PNG.
+                        </p>
+                      )}
+                      {format === "gif" && (
+                        <p className="mt-1.5 text-xs text-gray-500 dark:text-gray-400">
+                          Single frame, up to 256 colors, with 1-bit transparency.
+                        </p>
+                      )}
                     </div>
 
                     <div>
@@ -258,7 +345,7 @@ export default function ImageFormatConverter() {
                       <input
                         type="range" min={1} max={100} value={quality}
                         onChange={(e) => setQuality(parseInt(e.target.value))}
-                        disabled={format === "png"}
+                        disabled={!lossy}
                         className="w-full h-2 bg-gray-200 dark:bg-gray-700 rounded-lg appearance-none cursor-pointer accent-emerald-600 disabled:opacity-30"
                       />
                     </div>

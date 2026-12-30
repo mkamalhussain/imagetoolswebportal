@@ -873,7 +873,7 @@ export const blogPosts: BlogPost[] = [
     ],
     intro: [
       "Every time you export a graphic, save a photo, or upload a screenshot, you pick an image format — usually the one the tool defaults to, which is often the wrong one. The right choice affects how big the file is, whether the background can be transparent, and whether text stays sharp.",
-      "Here's the practical version: how PNG, JPG and WebP differ, a simple rule for picking one, and how to convert between them (with AVIF and PDF export too) using our free Format Converter.",
+      "Here's the practical version: how PNG, JPG and WebP differ, a simple rule for picking one, and how to convert between them (with AVIF, GIF, BMP, TIFF, ICO and PDF export too) using our free Format Converter.",
     ],
     blocks: [
       { type: "h2", text: "The short answer" },
@@ -911,10 +911,10 @@ export const blogPosts: BlogPost[] = [
         type: "ul",
         items: [
           "AVIF — the newest format, usually the smallest of all for photos. The converter offers it when your browser can create it",
-          "GIF — limited to 256 colors, used for simple animations; for still images it's a poor choice",
-          "BMP — uncompressed and large; only useful for legacy software",
-          "TIFF — lossless master format for print and archiving; big files",
-          "ICO — small icon containers for favicons and desktop shortcuts",
+          "GIF — limited to 256 colors and meant for simple animations; for still images it's a poor choice, but the converter can export a single-frame GIF when a site or form asks for one",
+          "BMP — uncompressed and large; only useful for legacy software, and the converter exports it for those cases",
+          "TIFF — lossless master format for print and archiving; big files, and the converter writes uncompressed TIFF",
+          "ICO — icon containers for favicons and desktop shortcuts; the converter writes a square 256×256 ICO",
           "PDF — the converter can also wrap an image into a one-page PDF, handy for upload forms that only accept PDFs",
         ],
       },
@@ -924,8 +924,8 @@ export const blogPosts: BlogPost[] = [
         items: [
           "Open the Format Converter — everything happens locally on your device",
           "Choose or drop your image (any PNG, JPG, WebP or other image your browser can open). The file name appears once it loads",
-          "Pick the Target Format: PNG, JPEG, WebP, AVIF (when your browser supports it), or PDF for a one-page document",
-          "Set Quality for lossy formats — 85–95% is visually identical to the original; 50–70% is fine for thumbnails. The slider is disabled for PNG, which is always lossless",
+          "Pick the Target Format: PNG, JPEG, WebP, AVIF (when your browser supports it), GIF, BMP, TIFF, ICO, or PDF for a one-page document",
+          "Set Quality for lossy formats — 85–95% is visually identical to the original; 50–70% is fine for thumbnails. The slider is disabled for PNG, GIF, BMP, TIFF and ICO, which have no quality setting",
           "Optional: use Scaling / Resize (10–200%) — the new resolution in pixels is shown before you export — and the Image Tuning sliders for brightness, contrast, saturation, or grayscale",
           "Download the converted file and check it opens correctly before deleting the original",
         ],
