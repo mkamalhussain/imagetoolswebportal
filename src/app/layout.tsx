@@ -105,26 +105,17 @@ export default function RootLayout({
   const structuredData = {
     "@context": "https://schema.org",
     "@type": "WebSite",
-    name: "Free Tools",
+    name: "FreeToolBox",
     description:
       "Free online tools for image editing, audio processing, video editing, and PDF manipulation",
     url: "https://freetoolbox.app",
-    sameAs: ["https://twitter.com/FreeToolBoxApp"],
     publisher: {
       "@type": "Organization",
-      name: "Free Tools",
+      name: "FreeToolBox",
       logo: {
         "@type": "ImageObject",
         url: "https://freetoolbox.app/logo.png",
       },
-    },
-    potentialAction: {
-      "@type": "SearchAction",
-      target: {
-        "@type": "EntryPoint",
-        urlTemplate: "https://freetoolbox.app/?search={search_term_string}",
-      },
-      "query-input": "required name=search_term_string",
     },
     mainEntity: {
       "@type": "ItemList",

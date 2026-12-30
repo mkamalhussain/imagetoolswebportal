@@ -159,6 +159,7 @@ export default async function BlogPostPage({ params }: PageProps) {
     datePublished: post.date,
     dateModified: post.date,
     url: `https://freetoolbox.app/blog/${post.slug}`,
+    image: ["https://freetoolbox.app/og-image.png"],
     mainEntityOfPage: {
       "@type": "WebPage",
       "@id": `https://freetoolbox.app/blog/${post.slug}`,
