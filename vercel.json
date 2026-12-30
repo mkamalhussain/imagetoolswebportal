@@ -1,6 +1,14 @@
 {
   "version": 2,
   "regions": ["iad1"],
+  "redirects": [
+    {
+      "source": "/:path*",
+      "has": [{ "type": "host", "value": "freetoolbox\\.vercel\\.app" }],
+      "destination": "https://freetoolbox.app/",
+      "permanent": true
+    }
+  ],
   "headers": [
     {
       "source": "/ads.txt",
